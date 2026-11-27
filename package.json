@@ -1,0 +1,20 @@
+{
+  "name": "monet-giverny-3d",
+  "version": "1.0.0",
+  "description": "Monet Giverny pixel-accurate 3D oil painting world (WebGL2 + Three.js)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}
