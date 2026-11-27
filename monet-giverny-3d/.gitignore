@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+dist/
+artifacts/
+*.log
+__pycache__/
+参考/
+references/
