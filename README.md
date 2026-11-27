@@ -1,0 +1,55 @@
+# Digital Art Works — 数字艺术与 WebGL 交互装置合集
+
+本仓库为个人数字艺术、WebGL2 物理光学与交互精神装置作品合集（Monorepo），由原 4 个独立公开仓库合并归档而成，并完整保留了各子项目的 Git 提交历史。
+
+---
+
+## 作品索引
+
+| 目录 | 作品名称 | 技术栈 | 核心特点 | 在线预览 |
+| :--- | :--- | :--- | :--- | :--- |
+| [`monet-giverny-3d/`](./monet-giverny-3d/README.md) | **莫奈 · 吉维尼花园 3D**<br>*Monet · Le Jardin de Giverny* | TypeScript, Three.js, WebGL2, Vite | 从莫奈画作提取四年代色彩光谱，程序化油画笔触飞溅与双模式花园漫游 | — |
+| [`qiwu-between-abyss-and-bloom/`](./qiwu-between-abyss-and-bloom/README.md) | **栖梧 / QIWU**<br>*Between Abyss & Bloom* | React 19, TypeScript, GLSL, Matter.js, GSAP, Lenis, Vite | 全局张力场 `tension` 驱动的四幕剧数字精神装置，支持五语诗学与暗房显影 | [wrenlin.email](https://wrenlin.email) |
+| [`drowned-sleep/`](./drowned-sleep/README.md) | **溺眠：第零重昏迷**<br>*DROWNED SLEEP* | 原生 JS, WebGL2, Canvas 2D, Web Audio API | 零依赖零构建单页装置，3D SDF 光线步进、64 字原创「溺瞳流体」字库与暗房标本导出 | [drowned-sleep.pages.dev](https://drowned-sleep.pages.dev) |
+| [`noon-without-weight/`](./noon-without-weight/README.md) | **白炽正午**<br>*NOON WITHOUT WEIGHT* | TypeScript, WebGL2 (`RGBA16F`), AudioWorklet, Vite | 五重连续物理光学宇宙、6 级 Radiance Cascades GI、《流曦体》晶体字库与声学雕塑 | — |
+
+---
+
+## 快速运行
+
+每个子项目均为独立的工程单元，可进入对应目录单独运行或预览：
+
+### 1. `monet-giverny-3d`
+```bash
+cd monet-giverny-3d
+npm install
+npm run dev
+```
+
+### 2. `qiwu-between-abyss-and-bloom`
+```bash
+cd qiwu-between-abyss-and-bloom
+pnpm install
+pnpm dev
+```
+
+### 3. `drowned-sleep`（零构建）
+```bash
+cd drowned-sleep
+python3 -m http.server 8080
+# 或直接用浏览器打开 drowned-sleep/index.html
+```
+
+### 4. `noon-without-weight`
+```bash
+cd noon-without-weight
+npm install
+npm run dev
+```
+
+---
+
+## 说明
+
+- 各子项目的详细设计理念、目录结构、交互方式与审计脚本请查阅对应子目录下的 `README.md`。
+- 本合集通过 `git subtree` 合并，所有子项目的历史提交记录均可在 Git 日志中完整追溯。
