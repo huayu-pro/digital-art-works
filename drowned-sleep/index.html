@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>溺眠</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: #05070B;
+      cursor: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: block;
+      cursor: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #gl-dream {
+      z-index: 1;
+      background-color: #05070B;
+    }
+
+    #overlay-canvas {
+      z-index: 2;
+      pointer-events: none;
+      background-color: transparent;
+    }
+
+    /* User-authorized hideable darkroom curator guide & stage navigation drawer */
+    #somnus-guide-root {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      cursor: auto;
+      pointer-events: auto;
+      color: #C9C2B4;
+      font-size: 12px;
+      line-height: 1.55;
+      letter-spacing: 0.04em;
+    }
+
+    #somnus-guide-root * {
+      cursor: auto;
+    }
+
+    #somnus-guide-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(18, 22, 34, 0.72);
+      border: 1px solid rgba(143, 163, 174, 0.30);
+      color: #C9C2B4;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+      opacity: 0.68;
+    }
+
+    #somnus-guide-toggle:hover {
+      opacity: 1;
+      background: rgba(32, 50, 59, 0.85);
+      border-color: rgba(201, 194, 180, 0.55);
+    }
+
+    #somnus-guide-panel {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: 372px;
+      max-width: calc(100vw - 32px);
+      background: rgba(9, 11, 15, 0.90);
+      border: 1px solid rgba(143, 163, 174, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(18px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+    }
+
+    #somnus-guide-root.is-open #somnus-guide-panel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    #somnus-guide-root.is-open #somnus-guide-toggle {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(143, 163, 174, 0.18);
+      background: rgba(18, 22, 34, 0.65);
+      flex-shrink: 0;
+    }
+
+    .sg-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #C9C2B4;
+      letter-spacing: 0.10em;
+    }
+
+    .sg-subtitle {
+      font-size: 11px;
+      color: #8FA3AE;
+      margin-top: 2px;
+    }
+
+    .sg-close {
+      padding: 4px 10px;
+      background: rgba(32, 50, 59, 0.55);
+      border: 1px solid rgba(143, 163, 174, 0.30);
+      color: #C9C2B4;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .sg-close:hover {
+      background: rgba(184, 18, 30, 0.55);
+      border-color: rgba(201, 194, 180, 0.55);
+    }
+
+    .sg-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+      touch-action: pan-y;
+    }
+
+    .sg-section {
+      margin-bottom: 16px;
+    }
+
+    .sg-sec-title {
+      font-size: 11px;
+      color: #8FA3AE;
+      letter-spacing: 0.12em;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(59, 62, 77, 0.55);
+    }
+
+    .sg-telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .sg-stat {
+      padding: 6px 8px;
+      background: rgba(18, 22, 34, 0.65);
+      border: 1px solid rgba(59, 62, 77, 0.45);
+    }
+
+    .sg-stat-k {
+      font-size: 10px;
+      color: #8FA3AE;
+    }
+
+    .sg-stat-v {
+      font-size: 12px;
+      color: #C9C2B4;
+      margin-top: 2px;
+    }
+
+    .sg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .sg-btn {
+      padding: 7px 8px;
+      background: rgba(18, 22, 34, 0.78);
+      border: 1px solid rgba(143, 163, 174, 0.24);
+      color: #C9C2B4;
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sg-btn:hover {
+      background: rgba(32, 50, 59, 0.85);
+      border-color: rgba(201, 194, 180, 0.55);
+    }
+
+    .sg-btn-accent {
+      grid-column: span 2;
+      background: rgba(32, 50, 59, 0.65);
+      border-color: rgba(143, 163, 174, 0.42);
+      text-align: center;
+    }
+
+    .sg-btn-crimson {
+      background: rgba(122, 11, 20, 0.68);
+      border-color: rgba(184, 18, 30, 0.65);
+    }
+
+    .sg-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sg-item {
+      padding: 7px 9px;
+      background: rgba(18, 22, 34, 0.48);
+      border-left: 2px solid #3B3E4D;
+    }
+
+    .sg-item strong {
+      color: #C9C2B4;
+      font-weight: 600;
+    }
+
+    .sg-item span {
+      display: block;
+      font-size: 11px;
+      color: #8FA3AE;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl-dream" aria-hidden="true"></canvas>
+  <canvas id="overlay-canvas" aria-hidden="true"></canvas>
+
+  <aside id="somnus-guide-root" aria-label="溺眠导览与阶段导航">
+    <button id="somnus-guide-toggle" type="button">导览 · 阶段总览 (H)</button>
+    <div id="somnus-guide-panel">
+      <div class="sg-header">
+        <div>
+          <div class="sg-title">溺眠 · 十六重馆藏定版</div>
+          <div class="sg-subtitle">全 16 模块零构建封箱 · 刷新默认从第 1 重开场</div>
+        </div>
+        <button id="somnus-guide-close" class="sg-close" type="button">隐藏 (H)</button>
+      </div>
+      <div class="sg-body">
+        <div class="sg-section">
+          <div class="sg-sec-title">实时装置状态</div>
+          <div class="sg-telemetry">
+            <div class="sg-stat"><div class="sg-stat-k">当前梦层</div><div class="sg-stat-v" id="sg-val-layer">L1</div></div>
+            <div class="sg-stat"><div class="sg-stat-k">淹没水位</div><div class="sg-stat-v" id="sg-val-water">8%</div></div>
+            <div class="sg-stat"><div class="sg-stat-k">眼睑开合</div><div class="sg-stat-v" id="sg-val-eye">0%</div></div>
+            <div class="sg-stat"><div class="sg-stat-k">探索星尘</div><div class="sg-stat-v" id="sg-val-stars">0 / 7</div></div>
+            <div class="sg-stat"><div class="sg-stat-k">地球月相</div><div class="sg-stat-v" id="sg-val-moon">0.50</div></div>
+            <div class="sg-stat"><div class="sg-stat-k">手迹化石</div><div class="sg-stat-v" id="sg-val-fossils">0</div></div>
+          </div>
+        </div>
+
+        <div class="sg-section">
+          <div class="sg-sec-title">一键直达与事件触发</div>
+          <div class="sg-grid">
+            <button class="sg-btn sg-btn-accent" type="button" data-action="restart">从最初开场重来 (Layer 1 · 0.0s 闭眼苏醒)</button>
+            <button class="sg-btn" type="button" data-action="layer2">Layer 2 · 说谎倒影</button>
+            <button class="sg-btn" type="button" data-action="layer3">Layer 3 · 逆流黑珍珠</button>
+            <button class="sg-btn" type="button" data-action="layer4">Layer 4 · 时间裂隙与分身</button>
+            <button class="sg-btn" type="button" data-action="moontear">唤落盲月银泪</button>
+            <button class="sg-btn sg-btn-crimson" type="button" data-action="falseawake">触发 4.5s 虚假醒来</button>
+            <button class="sg-btn sg-btn-crimson" type="button" data-action="flashback">触发 65ms 巨瞳闪回</button>
+            <button class="sg-btn" type="button" data-action="submerge">水位深淹 (85%)</button>
+            <button class="sg-btn" type="button" data-action="quietfloor">真结局 · 寂静沉底</button>
+            <button class="sg-btn sg-btn-accent" type="button" data-action="capture">拍摄暗房银盐标本 PNG (Shift+S)</button>
+          </div>
+        </div>
+
+        <div class="sg-section">
+          <div class="sg-sec-title">四重「眼睛」机关玩法</div>
+          <ul class="sg-list">
+            <li class="sg-item"><strong>1. 圣殿巨型盲月眼</strong><span>滞后 3 秒凝视光标；轻点它可唤落银泪；Layer 2+ 水面倒影会背叛角度死盯着你；切屏离开再切回会触发巨眼抓包后退。</span></li>
+            <li class="sg-item"><strong>2. 第一人称血丝眼睑</strong><span>空白处长按左键拉出 6 缕粘液丝强撑眼皮；撑满 2 秒触发虚假醒来；Layer 4 左右眼睑异步滞后 1.85 秒。</span></li>
+            <li class="sg-item"><strong>3. 65ms 巨瞳底片闪回</strong><span>在空白处快速来回狂甩鼠标，撕裂胶片并闪出巨型失焦瞳孔。</span></li>
+            <li class="sg-item"><strong>4. 活体眨眼标签图标</strong><span>留意浏览器标签页左上角 32×32 小眼图标，随鼠标转动、随眼皮眨动。</span></li>
+          </ul>
+        </div>
+
+        <div class="sg-section">
+          <div class="sg-sec-title">Stage 1 ~ 16 十六重全量馆藏指南</div>
+          <ul class="sg-list">
+            <li class="sg-item"><strong>Stage 1~3 · 圣殿、64 字雕塑与黑丝流体</strong><span>真 3D 光线步进沉没圣殿、GPU 流体残影、64 字原创 19×17 雕塑焦散显字、水下黑丝烟雾与左侧无数字月相仪轨。</span></li>
+            <li class="sg-item"><strong>Stage 4~5 · 疯癫手势与深海声景</strong><span>右键画圈搅动黑海旋涡、液压阻尼滚轮/双指捏合 Dolly-Zoom、任意字母键失语呛墨、静止 8 秒 180° 倒转；右下 34px 声波细丝可静音。</span></li>
+            <li class="sg-item"><strong>Stage 6~7 · 时间裂隙与零穿模退避</strong><span>Layer 4 中缝分割此刻与 1.85 秒前过去（双声道异步），将光标贴近中缝可与分身指尖相触；3D 相机具备眼周绝对安全排斥屏障。</span></li>
+            <li class="sg-item"><strong>Stage 8 · 呼吸起雾与真实溺水</strong><span>移动鼠标或单指擦除玻璃冷雾；15 秒后水位上涨淹耳，按住 Space 或双指按住上滑憋气浮出水面。</span></li>
+            <li class="sg-item"><strong>Stage 9 · 触觉剧场</strong><span>拖拽打捞孤灯/钟摆/信笺（终会滑脱）；光标划过左右 5 根水下琴弦拨音；轻点下半屏黑海叩问（连叩 3 下回叩 4 下）。</span></li>
+            <li class="sg-item"><strong>Stage 10~11 · 隐性引导与寂静沉底</strong><span>左侧 7 颗星尘记录 7 维探索；水位 ≥ 78% 时松手完全静止 11 秒进入极地冰海圣咏真结局。</span></li>
+            <li class="sg-item"><strong>Stage 12~13 · 现实渗透、大画幅光学暗房与银盐标本</strong><span>窗口拖拽驱动水箱晃动、16 秒巴辛斯基崩解循环、9-Tap 泊松椭圆景深散景、浦肯野冷暗移与 Double-X 银盐乳剂；按 Shift+S 或长按光圈环导出 1600px 馆藏级湿版标本 PNG。</span></li>
+            <li class="sg-item"><strong>Stage 14~15 · 临床心理耗竭与空间诗学真空</strong><span>意念环与肉身核随绝望脱耦、掌心有限余温与反噬霜疤、三遗物材质宿命；9 组二行残阙异步对仗、末字诗眼滞留、16% 羊皮纸叠擦残骨与 2.4 秒 -42dB 窒息真空。</span></li>
+            <li class="sg-item"><strong>Stage 16 · 减法策展、全设备精调与 Escape 叹息</strong><span>四级视觉权重仲裁守住 65% 阴雨负空间、静默自适应 60fps 帧率守护神；常规态按下 Escape 键触发血丝眼睑微颤、深水叹息与「醒 已 无 岸 / 深 眠 无 尽」。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script defer src="./src/dream-core.js"></script>
+  <script defer src="./src/temporal-schism.js"></script>
+  <script defer src="./src/somatic-drowning.js"></script>
+  <script defer src="./src/reality-bleed.js"></script>
+  <script defer src="./src/psyche-erosion.js"></script>
+  <script defer src="./src/tactile-abyss.js"></script>
+  <script defer src="./src/diegetic-guidance.js"></script>
+  <script defer src="./src/glyph-sculptor.js"></script>
+  <script defer src="./src/shaders-fluid.js"></script>
+  <script defer src="./src/shaders-world.js"></script>
+  <script defer src="./src/webgl-engine.js"></script>
+  <script defer src="./src/overlay-canvas.js"></script>
+  <script defer src="./src/interactions.js"></script>
+  <script defer src="./src/audio-engine.js"></script>
+  <script defer src="./src/dream-archive.js"></script>
+  <script defer src="./src/meta-paranoia.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.getElementById('somnus-guide-root');
+      var toggleBtn = document.getElementById('somnus-guide-toggle');
+      var closeBtn = document.getElementById('somnus-guide-close');
+      var panel = document.getElementById('somnus-guide-panel');
+      if (!root || !toggleBtn || !closeBtn || !panel) {
+        return;
+      }
+
+      var isOpen = false;
+      function setOpen(next) {
+        isOpen = typeof next === 'boolean' ? next : !isOpen;
+        root.classList.toggle('is-open', isOpen);
+        window.__SOMNUS_GUIDE_OPEN__ = isOpen;
+      }
+      window.__SOMNUS_TOGGLE_GUIDE__ = setOpen;
+      window.__SOMNUS_GUIDE_OPEN__ = false;
+
+      toggleBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        setOpen(true);
+      });
+      closeBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        setOpen(false);
+      });
+
+      panel.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+        if (!btn || !window.SOMNUS) {
+          return;
+        }
+        ev.stopPropagation();
+        var S = window.SOMNUS;
+        if (S.emit && S.EVENTS && S.EVENTS.AUDIO_UNLOCK) {
+          S.emit(S.EVENTS.AUDIO_UNLOCK, { source: 'guide' });
+        }
+        var act = btn.getAttribute('data-action');
+        if (act === 'restart' && typeof S.debugRestartFromBeginning === 'function') {
+          S.debugRestartFromBeginning();
+          setOpen(false);
+        } else if (act === 'layer2' && typeof S.debugSetLayer === 'function') {
+          S.debugSetLayer(2, true);
+          setOpen(false);
+        } else if (act === 'layer3' && typeof S.debugSetLayer === 'function') {
+          S.debugSetLayer(3, true);
+          setOpen(false);
+        } else if (act === 'layer4' && typeof S.debugSetLayer === 'function') {
+          S.debugSetLayer(4, true);
+          setOpen(false);
+        } else if (act === 'moontear' && typeof S.triggerMoonTear === 'function') {
+          S.triggerMoonTear('guide');
+          setOpen(false);
+        } else if (act === 'falseawake' && S.interactions && typeof S.interactions.triggerFalseAwakening === 'function') {
+          S.interactions.triggerFalseAwakening();
+          setOpen(false);
+        } else if (act === 'flashback' && S.interactions && typeof S.interactions.triggerFlashback === 'function') {
+          S.interactions.triggerFlashback();
+          setOpen(false);
+        } else if (act === 'submerge' && typeof S.debugSetSubmersion === 'function') {
+          S.debugSetSubmersion(0.85);
+          setOpen(false);
+        } else if (act === 'quietfloor' && typeof S.debugTriggerQuietFloor === 'function') {
+          S.debugTriggerQuietFloor(true);
+          setOpen(false);
+        } else if (act === 'capture' && typeof S.debugCapturePlate === 'function') {
+          setOpen(false);
+          window.setTimeout(function () {
+            S.debugCapturePlate();
+          }, 120);
+        }
+      });
+
+      var elLayer = document.getElementById('sg-val-layer');
+      var elWater = document.getElementById('sg-val-water');
+      var elEye = document.getElementById('sg-val-eye');
+      var elStars = document.getElementById('sg-val-stars');
+      var elMoon = document.getElementById('sg-val-moon');
+      var elFossils = document.getElementById('sg-val-fossils');
+
+      window.setInterval(function () {
+        if (!isOpen || !window.SOMNUS || !window.SOMNUS.state) {
+          return;
+        }
+        var st = window.SOMNUS.state;
+        if (elLayer) { elLayer.textContent = 'L' + Math.max(1, Math.floor(st.dreamLayer || 1)); }
+        if (elWater) { elWater.textContent = Math.round((st.submersionLevel || 0) * 100) + '%'; }
+        if (elEye) { elEye.textContent = Math.round((st.eyelidOpen || 0) * 100) + '%'; }
+        if (elStars) { elStars.textContent = ((st.guidance && st.guidance.discoveredCount) || 0) + ' / 7'; }
+        if (elMoon) { elMoon.textContent = (typeof st.realMoonPhase === 'number' ? st.realMoonPhase : 0.5).toFixed(2); }
+        if (elFossils) { elFossils.textContent = String(st.gestureFossils ? st.gestureFossils.length : 0); }
+      }, 250);
+    })();
+  </script>
+</body>
+</html>
