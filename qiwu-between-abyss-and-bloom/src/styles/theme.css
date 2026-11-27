@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dual-Pole Locked Palette (严格锁定 AGENTS.md 宪章两极色板) */
+  --color-abyss-carbon: #070709;
+  --color-abyss-silver: #9BA0AB;
+  --color-abyss-iron: #141923;
+
+  --color-bloom-cobalt: #1238B5;
+  --color-bloom-flame: #FF441A;
+  --color-bloom-amber: #F2B872;
+  --color-bloom-paper: #EDEBE4;
+  --color-bloom-pine: #2C4035;
+
+  /* Unified ButTaiwan Typography Families (全面替代旧字族) */
+  --font-display: var(--qiwu-font-zh-display);
+  --font-serif: var(--qiwu-font-zh-body);
+  --font-hand: var(--qiwu-font-hand);
+  --font-sans: var(--qiwu-font-mono);
+
+  /* Backward-compatible Tailwind aliases mapped cleanly to ButTaiwan */
+  --font-zh-display: var(--qiwu-font-zh-display);
+  --font-zh-body: var(--qiwu-font-zh-body);
+  --font-en-display: var(--qiwu-font-en-display);
+  --font-en-accent: var(--qiwu-font-en-accent);
+  --font-mono: var(--qiwu-font-mono);
+}
+
+/* 第 0 秒初始默认值锁定在临界黄昏态 (tension = 0.42) */
+:root {
+  --tension: 0.42;
+  --abyss-weight: 0.58;
+  --bloom-weight: 0.42;
+
+  /* 建筑级全出血外边距与杂志级流体字阶（全站最小可读字号硬底线 >= 13px） */
+  --stage-gutter: clamp(20px, 2.8vw, 44px);
+  --type-hud: clamp(0.8125rem, 0.9vw, 0.9375rem);      /* 13px ~ 15px */
+  --type-hand: clamp(0.95rem, 1.15vw, 1.2rem);          /* 15.2px ~ 19.2px */
+  --type-body: clamp(1.25rem, 1.65vw, 1.65rem);         /* 20px ~ 26.4px */
+  --type-subtitle: clamp(1.5rem, 2.3vw, 2.3rem);        /* 24px ~ 36.8px */
+  --type-heading: clamp(2.4rem, 4.6vw, 4.8rem);         /* 38.4px ~ 76.8px */
+  --type-hero: clamp(5.5rem, 11.5vw, 11.5rem);          /* 88px ~ 184px */
+  --latin-companion-ratio: 1.22;
+
+  /* 五语跨文字视觉比例微调系数 */
+  --scale-hero-lang: 1;
+  --scale-heading-lang: 1;
+  --scale-shard-lang: 1;
+  --body-leading: 1.75;
+
+  /* 动态插值环境色（由 useTensionEngine 每帧平滑更新） */
+  --bg-deep: #0b0e18;
+  --bg-mid: #141f3d;
+  --ink-primary: #e6e4de;
+  --ink-secondary: #adb2bd;
+  --ink-muted: #8a92a2;
+
+  --accent-primary: #c97f5c;
+  --accent-secondary: #3955a8;
+  --accent-glow: rgba(242, 184, 114, 0.24);
+  --accent-cobalt: rgba(18, 56, 181, 0.34);
+  --accent-flame: rgba(255, 68, 26, 0.16);
+  --accent-pine: rgba(44, 64, 53, 0.32);
+
+  /* 质感与暗角参数 */
+  --grain-opacity: 0.13;
+  --vignette-strength: 0.62;
+  --halation-opacity: 0.36;
+  --tyndall-opacity: 0.24;
+  --hairline-color: rgba(237, 235, 228, 0.16);
+  --scrim-strength: 0.58;
+}
+
+/* 五语专属排版韧性规则 */
+:root:lang(zh-Hans),
+:root:lang(zh-Hant) {
+  --body-leading: 1.75;
+  --scale-hero-lang: 1;
+  --scale-heading-lang: 1;
+  --scale-shard-lang: 1;
+}
+
+:root:lang(ja) {
+  font-feature-settings: 'palt' 1;
+  line-break: strict;
+  --body-leading: 1.82;
+  --scale-hero-lang: 0.96;
+  --scale-heading-lang: 0.92;
+  --scale-shard-lang: 0.95;
+}
+
+:root:lang(en) {
+  hyphens: auto;
+  --body-leading: 1.62;
+  --scale-hero-lang: 0.86;
+  --scale-heading-lang: 0.84;
+  --scale-shard-lang: 0.94;
+}
+
+:root:lang(fr) {
+  hyphens: auto;
+  --body-leading: 1.58;
+  --scale-hero-lang: 0.78;
+  --scale-heading-lang: 0.76;
+  --scale-shard-lang: 0.88;
+}
+
+/* 全出血主舞台外边距框架（取代旧 max-w-3xl/4xl/5xl 居中窄盒） */
+.stage-frame {
+  width: 100%;
+  padding-inline: var(--stage-gutter);
+}
+
+/* 可读性铁律：前景文字下方的局部柔和径向遮罩，确保高饱和撞色下明体字划锐利清晰 */
+.scrim-editorial {
+  position: relative;
+  isolation: isolate;
+}
+
+.scrim-editorial::before {
+  content: '';
+  position: absolute;
+  inset: -1.75rem -2.25rem;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(7, 7, 9, var(--scrim-strength)) 0%,
+    rgba(7, 7, 9, calc(var(--scrim-strength) * 0.52)) 48%,
+    rgba(7, 7, 9, 0) 78%
+  );
+  filter: blur(18px);
+}
+
+/* 无框悬浮柔和光雾背衬（替代方正边框 HUD 盒子） */
+.scrim-floating {
+  position: relative;
+  isolation: isolate;
+}
+
+.scrim-floating::before {
+  content: '';
+  position: absolute;
+  inset: -10px -18px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(7, 7, 9, calc(0.56 + var(--bloom-weight) * 0.16)) 0%,
+    rgba(7, 7, 9, calc(0.28 + var(--bloom-weight) * 0.1)) 56%,
+    rgba(7, 7, 9, 0) 84%
+  );
+  filter: blur(12px);
+}
+
+/* 保留给极少数全屏遮罩弹窗的柔和磨砂基底（无硬直角描边） */
+.scrim-surface {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(11, 13, 20, calc(0.76 + var(--bloom-weight) * 0.12)) 0%,
+    rgba(7, 7, 9, calc(0.62 + var(--bloom-weight) * 0.14)) 72%,
+    rgba(7, 7, 9, 0.35) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ButTaiwan 字族排版工具类 */
+.font-zh-display {
+  font-family: var(--font-display);
+  font-feature-settings: 'palt' 1;
+}
+
+.font-zh-body {
+  font-family: var(--font-serif);
+  line-height: var(--body-leading);
+}
+
+.font-en-display {
+  font-family: var(--font-display);
+}
+
+.font-en-accent {
+  font-family: var(--font-serif);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-hud-mono {
+  font-family: var(--font-sans);
+  font-size: var(--type-hud);
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 杂志级流体字阶工具类 */
+.type-hud {
+  font-family: var(--font-sans);
+  font-size: var(--type-hud);
+  letter-spacing: 0.15em;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-hand {
+  font-family: var(--font-hand);
+  font-size: var(--type-hand);
+  line-height: 1.65;
+}
+
+.type-body {
+  font-family: var(--font-serif);
+  font-size: var(--type-body);
+  line-height: var(--body-leading);
+}
+
+.type-subtitle {
+  font-family: var(--font-display);
+  font-size: calc(var(--type-subtitle) * var(--scale-shard-lang));
+  line-height: 1.45;
+}
+
+.type-heading {
+  font-family: var(--font-display);
+  font-size: calc(var(--type-heading) * var(--scale-heading-lang));
+  line-height: 1.14;
+}
+
+.type-hero {
+  font-family: var(--font-display);
+  font-size: calc(var(--type-hero) * var(--scale-hero-lang));
+  line-height: 0.96;
+}
+
+/* 跨文字并置矫正：拉丁副诗句相对邻近东亚文字放大 1.22x 达到视觉体量平衡 */
+.type-companion-latin {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.45vw, 1.55rem);
+  line-height: 1.52;
+  letter-spacing: 0.015em;
+}
+
+.vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.vertical-rl-sideways {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* 自适应竖排：东亚语境呈垂直诗意排版，拉丁语境自然转为优雅横排 */
+.editorial-vertical-adaptive {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+:root:lang(en) .editorial-vertical-adaptive,
+:root:lang(fr) .editorial-vertical-adaptive {
+  writing-mode: horizontal-tb;
+  text-orientation: initial;
+  letter-spacing: 0.06em;
+}
+
+/* 第一幕光学差值视窗 */
+.optical-lens-glass {
+  background: linear-gradient(
+    132deg,
+    rgba(237, 235, 228, 0.055) 0%,
+    rgba(237, 235, 228, 0.012) 45%,
+    rgba(242, 184, 114, 0.04) 80%,
+    rgba(18, 56, 181, 0.025) 100%
+  );
+  backdrop-filter: blur(2px) contrast(1.16) saturate(1.18) brightness(1.04);
+  -webkit-backdrop-filter: blur(2px) contrast(1.16) saturate(1.18) brightness(1.04);
+}
+
+.optical-lens-difference {
+  mix-blend-mode: difference;
+}
+
+/* 第二幕有机切片景深与形态系统（彻底消除直角矩形框） */
+.plate-film-shadow {
+  filter: drop-shadow(0 28px 46px rgba(7, 7, 9, 0.54));
+}
+
+.plate-deckle-backing {
+  filter: drop-shadow(-8px 14px 36px rgba(7, 7, 9, 0.56));
+}
+
+/* 02 混沌与星云：流动有机孔洞形态（随时间缓慢呼吸形变） */
+@keyframes qiwu-organic-aperture {
+  0%,
+  100% {
+    border-radius: 57% 43% 48% 52% / 44% 58% 42% 56%;
+  }
+  33% {
+    border-radius: 46% 54% 58% 42% / 56% 42% 58% 44%;
+  }
+  66% {
+    border-radius: 52% 48% 41% 59% / 48% 54% 46% 52%;
+  }
+}
+
+.plate-organic-aperture {
+  border-radius: 57% 43% 48% 52% / 44% 58% 42% 56%;
+  animation: qiwu-organic-aperture 19s ease-in-out infinite;
+  transition: border-radius 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 03 日光莫奈：彻底无边框水彩晕染自然消融遮罩 */
+.plate-watercolor-mask {
+  mask-image:
+    radial-gradient(ellipse 56% 54% at 48% 48%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.88) 64%, rgba(0, 0, 0, 0) 94%),
+    radial-gradient(ellipse 46% 44% at 62% 55%, rgba(0, 0, 0, 0.9) 34%, rgba(0, 0, 0, 0) 90%);
+  -webkit-mask-image:
+    radial-gradient(ellipse 56% 54% at 48% 48%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0.88) 64%, rgba(0, 0, 0, 0) 94%),
+    radial-gradient(ellipse 46% 44% at 62% 55%, rgba(0, 0, 0, 0.9) 34%, rgba(0, 0, 0, 0) 90%);
+  mask-composite: add;
+  -webkit-mask-composite: source-over;
+}
+
+/* 全宽满屏 Canvas 上下边缘自然羽化进底层光影 */
+.fullbleed-canvas-feather {
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.88) 7%,
+    #000 16%,
+    #000 84%,
+    rgba(0, 0, 0, 0.88) 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.88) 7%,
+    #000 16%,
+    #000 84%,
+    rgba(0, 0, 0, 0.88) 93%,
+    transparent 100%
+  );
+}
+
+/* 语种切换 240ms 呼吸柔化过渡 */
+.locale-breath-stage {
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.locale-breath-stage[data-locale-transition='true'] {
+  opacity: 0.76;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-organic-aperture {
+    animation: none !important;
+  }
+}

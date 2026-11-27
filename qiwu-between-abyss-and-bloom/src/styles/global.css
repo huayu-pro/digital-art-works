@@ -1,0 +1,402 @@
+/* ==========================================================================
+   「栖梧 / QIWU」全局排版与微动效基底
+   ========================================================================== */
+
+html {
+  background-color: var(--bg-deep);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  scroll-behavior: auto; /* 交由 Lenis 接管惯性平滑滚动 */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 移动端触摸长按屏息蓄力期间彻底屏蔽系统文本选区与菜单呼出 */
+html.qiwu-touch-holding,
+html.qiwu-touch-holding body,
+html.qiwu-touch-holding main {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  main {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Lenis 推荐基础规则 */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* 克制的自定义细滚条 */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(7, 7, 9, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 235, 228, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 184, 114, 0.45);
+}
+
+/* 慢呼吸与胶片微漂动画 */
+@keyframes qiwu-breathe {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes qiwu-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes qiwu-descent-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 0.85;
+  }
+  70% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 0.65;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+@keyframes qiwu-grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.5%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1.5%);
+  }
+  75% {
+    transform: translate(-1%, -0.5%);
+  }
+}
+
+.animate-qiwu-breathe {
+  animation: qiwu-breathe 4.4s ease-in-out infinite;
+}
+
+.animate-qiwu-drift {
+  animation: qiwu-drift-slow 7.2s ease-in-out infinite;
+}
+
+.animate-qiwu-descent {
+  animation: qiwu-descent-line 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.animate-qiwu-grain {
+  animation: qiwu-grain-shift 0.48s steps(2) infinite;
+}
+
+/* 桌面端光学透镜光标激活时隐去原生系统光标（绝不在移动端启用） */
+html.qiwu-optical-cursor,
+html.qiwu-optical-cursor * {
+  cursor: none !important;
+}
+
+/* 临界呼吸 Preloader 中心微光节拍 */
+@keyframes qiwu-preloader-core {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes qiwu-preloader-aura {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.76);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes qiwu-preloader-ring {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.56;
+    transform: scale(1.16);
+  }
+}
+
+.animate-qiwu-preloader-core {
+  animation: qiwu-preloader-core 1.45s ease-in-out infinite;
+}
+
+.animate-qiwu-preloader-aura {
+  animation: qiwu-preloader-aura 1.45s ease-in-out infinite;
+}
+
+.animate-qiwu-preloader-ring {
+  animation: qiwu-preloader-ring 1.45s ease-in-out infinite;
+}
+
+/* 结尾栖梧印记微光星点柔缓呼吸与展开动画 */
+@keyframes qiwu-star-pulse {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes qiwu-imprint-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-qiwu-star-pulse {
+  animation: qiwu-star-pulse 3.8s ease-in-out infinite;
+}
+
+.animate-qiwu-imprint-reveal {
+  animation: qiwu-imprint-reveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 先锋跃迁五：算法金石篆刻 0.6s 落印重力按压、宣纸微震与朱砂渗墨定色仪式 */
+@keyframes qiwu-seal-gravity-press {
+  0% {
+    transform: translate3d(0, -7px, 0) scale(1.16);
+    filter: blur(1.4px) brightness(1.22);
+  }
+  38% {
+    transform: translate3d(0, 1.5px, 0) scale(0.955);
+    filter: blur(0.6px) brightness(1.12);
+  }
+  68% {
+    transform: translate3d(0, -0.5px, 0) scale(1.015);
+    filter: blur(0.2px) brightness(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes qiwu-paper-micro-tremor {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-1.4px, 1.1px, 0);
+  }
+  42% {
+    transform: translate3d(1.2px, -0.9px, 0);
+  }
+  65% {
+    transform: translate3d(-0.7px, -0.5px, 0);
+  }
+  84% {
+    transform: translate3d(0.4px, 0.3px, 0);
+  }
+}
+
+@keyframes qiwu-cinnabar-fiber-bleed {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.94);
+    filter: blur(2.2px);
+  }
+  45% {
+    opacity: 0.98;
+    transform: scale(1.035);
+    filter: blur(1.1px);
+  }
+  100% {
+    opacity: 0.94;
+    transform: scale(1);
+    filter: blur(0.15px);
+  }
+}
+
+.animate-qiwu-seal-press {
+  animation: qiwu-seal-gravity-press 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-qiwu-paper-tremor {
+  animation: qiwu-paper-micro-tremor 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-qiwu-cinnabar-bleed {
+  animation: qiwu-cinnabar-fiber-bleed 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 第一幕定制手写艺术字：笔顺缓绘与墨色晕入动效 */
+@keyframes qiwu-brush-stroke-reveal {
+  0% {
+    stroke-dashoffset: 960;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes qiwu-glyph-outline-trace {
+  0% {
+    stroke-dasharray: 720;
+    stroke-dashoffset: 720;
+    opacity: 0.9;
+  }
+  68% {
+    stroke-dasharray: 720;
+    stroke-dashoffset: 0;
+    opacity: 0.82;
+  }
+  100% {
+    stroke-dasharray: 720;
+    stroke-dashoffset: 0;
+    opacity: 0.28;
+  }
+}
+
+@keyframes qiwu-glyph-ink-flood {
+  0% {
+    opacity: 0;
+    filter: blur(2.6px);
+  }
+  38% {
+    opacity: 0.32;
+    filter: blur(1.2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.qiwu-brush-draw {
+  stroke-dasharray: 960;
+  stroke-dashoffset: 0;
+  animation: qiwu-brush-stroke-reveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qiwu-brush-draw-delayed {
+  stroke-dasharray: 960;
+  stroke-dashoffset: 0;
+  animation: qiwu-brush-stroke-reveal 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.qiwu-glyph-outline {
+  animation: qiwu-glyph-outline-trace 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qiwu-glyph-fill {
+  animation: qiwu-glyph-ink-flood 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+/* 显式尊重减弱动态偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-qiwu-breathe,
+  .animate-qiwu-drift,
+  .animate-qiwu-descent,
+  .animate-qiwu-grain,
+  .animate-qiwu-preloader-core,
+  .animate-qiwu-preloader-aura,
+  .animate-qiwu-preloader-ring,
+  .animate-qiwu-star-pulse,
+  .animate-qiwu-imprint-reveal,
+  .animate-qiwu-seal-press,
+  .animate-qiwu-paper-tremor,
+  .animate-qiwu-cinnabar-bleed,
+  .qiwu-brush-draw,
+  .qiwu-brush-draw-delayed,
+  .qiwu-glyph-outline,
+  .qiwu-glyph-fill {
+    animation: none !important;
+  }
+}
