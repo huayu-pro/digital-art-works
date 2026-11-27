@@ -3,6 +3,8 @@
 > Physical Optics Universe & AudioWorklet Acoustic Sculpture  
 > 五重连续物理光学宇宙（`drift ∈ [0.0, 4.0]`）与实时 AudioWorklet 声学雕塑。
 
+**Live Preview / 在线预览：** [https://huayu-pro.github.io/digital-art-works/noon-without-weight/](https://huayu-pro.github.io/digital-art-works/noon-without-weight/)
+
 ---
 
 ## 核心理念与视觉系统

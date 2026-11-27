@@ -1,0 +1,138 @@
+name: Deploy Unhosted Works to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "monet-giverny-3d/**"
+      - "noon-without-weight/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build monet-giverny-3d
+        working-directory: monet-giverny-3d
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build noon-without-weight
+        working-directory: noon-without-weight
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
+      - name: Assemble GitHub Pages site
+        run: |
+          mkdir -p _site/monet-giverny-3d _site/noon-without-weight
+          cp -r monet-giverny-3d/dist/. _site/monet-giverny-3d/
+          cp -r noon-without-weight/dist/. _site/noon-without-weight/
+          cat << 'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="zh-Hans">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>Digital Art Works — 数字艺术与 WebGL 交互装置合集</title>
+              <style>
+                :root { color-scheme: dark; }
+                body {
+                  margin: 0;
+                  min-height: 100vh;
+                  display: grid;
+                  place-items: center;
+                  background: #0a0b0f;
+                  color: #edeae4;
+                  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+                  padding: 2rem;
+                }
+                main { max-width: 720px; width: 100%; }
+                h1 { font-size: 1.75rem; font-weight: 500; margin: 0 0 0.5rem; }
+                p.sub { color: #9ba0ab; margin: 0 0 2rem; font-size: 0.95rem; }
+                .grid { display: grid; gap: 1rem; }
+                a.card {
+                  display: block;
+                  padding: 1.25rem 1.5rem;
+                  border: 1px solid rgba(255,255,255,0.12);
+                  border-radius: 10px;
+                  text-decoration: none;
+                  color: inherit;
+                  background: rgba(255,255,255,0.02);
+                  transition: border-color 0.2s, background 0.2s;
+                }
+                a.card:hover {
+                  border-color: rgba(242,184,114,0.65);
+                  background: rgba(255,255,255,0.05);
+                }
+                .title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.35rem; }
+                .desc { color: #a7abb5; font-size: 0.9rem; line-height: 1.5; }
+                .tag { font-size: 0.75rem; color: #f2b872; margin-top: 0.5rem; }
+              </style>
+            </head>
+            <body>
+              <main>
+                <h1>Digital Art Works</h1>
+                <p class="sub">数字艺术、WebGL2 物理光学与交互精神装置合集</p>
+                <div class="grid">
+                  <a class="card" href="./monet-giverny-3d/">
+                    <div class="title">Monet · Le Jardin de Giverny (3D)</div>
+                    <div class="desc">基于 Three.js 与 WebGL2 的莫奈吉维尼花园 3D 油画世界，四年代光照与程序化笔触漫游。</div>
+                    <div class="tag">GitHub Pages · ./monet-giverny-3d/</div>
+                  </a>
+                  <a class="card" href="./noon-without-weight/">
+                    <div class="title">白炽正午 · NOON WITHOUT WEIGHT</div>
+                    <div class="desc">五重连续物理光学宇宙、6 级 Radiance Cascades GI 与 AudioWorklet 声学雕塑。</div>
+                    <div class="tag">GitHub Pages · ./noon-without-weight/</div>
+                  </a>
+                  <a class="card" href="https://wrenlin.email" target="_blank" rel="noopener">
+                    <div class="title">栖梧 / QIWU — BETWEEN ABYSS &amp; BLOOM</div>
+                    <div class="desc">全局张力场驱动的四幕剧数字精神装置（独立域名托管）。</div>
+                    <div class="tag">Live · wrenlin.email</div>
+                  </a>
+                  <a class="card" href="https://drowned-sleep.pages.dev" target="_blank" rel="noopener">
+                    <div class="title">溺眠：第零重昏迷 · DROWNED SLEEP</div>
+                    <div class="desc">零依赖 WebGL2 / WebAudio 交互数字艺术装置（Cloudflare Pages 托管）。</div>
+                    <div class="tag">Live · drowned-sleep.pages.dev</div>
+                  </a>
+                </div>
+              </main>
+            </body>
+          </html>
+          EOF
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

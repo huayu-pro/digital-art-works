@@ -2,16 +2,18 @@
 
 本仓库为个人数字艺术、WebGL2 物理光学与交互精神装置作品合集（Monorepo），由原 4 个独立公开仓库合并归档而成，并完整保留了各子项目的 Git 提交历史。
 
+**合集导航页（GitHub Pages）：** [https://huayu-pro.github.io/digital-art-works/](https://huayu-pro.github.io/digital-art-works/)
+
 ---
 
 ## 作品索引
 
 | 目录 | 作品名称 | 技术栈 | 核心特点 | 在线预览 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`monet-giverny-3d/`](./monet-giverny-3d/README.md) | **莫奈 · 吉维尼花园 3D**<br>*Monet · Le Jardin de Giverny* | TypeScript, Three.js, WebGL2, Vite | 从莫奈画作提取四年代色彩光谱，程序化油画笔触飞溅与双模式花园漫游 | — |
+| [`monet-giverny-3d/`](./monet-giverny-3d/README.md) | **莫奈 · 吉维尼花园 3D**<br>*Monet · Le Jardin de Giverny* | TypeScript, Three.js, WebGL2, Vite | 从莫奈画作提取四年代色彩光谱，程序化油画笔触飞溅与双模式花园漫游 | [GitHub Pages](https://huayu-pro.github.io/digital-art-works/monet-giverny-3d/) |
 | [`qiwu-between-abyss-and-bloom/`](./qiwu-between-abyss-and-bloom/README.md) | **栖梧 / QIWU**<br>*Between Abyss & Bloom* | React 19, TypeScript, GLSL, Matter.js, GSAP, Lenis, Vite | 全局张力场 `tension` 驱动的四幕剧数字精神装置，支持五语诗学与暗房显影 | [wrenlin.email](https://wrenlin.email) |
 | [`drowned-sleep/`](./drowned-sleep/README.md) | **溺眠：第零重昏迷**<br>*DROWNED SLEEP* | 原生 JS, WebGL2, Canvas 2D, Web Audio API | 零依赖零构建单页装置，3D SDF 光线步进、64 字原创「溺瞳流体」字库与暗房标本导出 | [drowned-sleep.pages.dev](https://drowned-sleep.pages.dev) |
-| [`noon-without-weight/`](./noon-without-weight/README.md) | **白炽正午**<br>*NOON WITHOUT WEIGHT* | TypeScript, WebGL2 (`RGBA16F`), AudioWorklet, Vite | 五重连续物理光学宇宙、6 级 Radiance Cascades GI、《流曦体》晶体字库与声学雕塑 | — |
+| [`noon-without-weight/`](./noon-without-weight/README.md) | **白炽正午**<br>*NOON WITHOUT WEIGHT* | TypeScript, WebGL2 (`RGBA16F`), AudioWorklet, Vite | 五重连续物理光学宇宙、6 级 Radiance Cascades GI、《流曦体》晶体字库与声学雕塑 | [GitHub Pages](https://huayu-pro.github.io/digital-art-works/noon-without-weight/) |
 
 ---
 

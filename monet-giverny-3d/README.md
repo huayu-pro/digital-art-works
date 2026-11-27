@@ -2,6 +2,8 @@
 
 > 基于 WebGL2 与 Three.js 构建的莫奈吉维尼花园 3D 印象派油画世界，从真实莫奈画作中提取色彩光谱与光影年代，以程序化笔触飞溅（Painterly Splat）与油画后处理管线重构可漫游的立体花园。
 
+**Live Preview / 在线预览：** [https://huayu-pro.github.io/digital-art-works/monet-giverny-3d/](https://huayu-pro.github.io/digital-art-works/monet-giverny-3d/)
+
 ---
 
 ## 核心特性

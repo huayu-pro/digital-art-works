@@ -41,7 +41,7 @@ function loadTexture(
 }
 
 export async function loadMonetExtractedAssets(): Promise<MonetExtractedAssets> {
-  const resp = await fetch('/assets/extracted/palettes.json');
+  const resp = await fetch('./assets/extracted/palettes.json');
   if (!resp.ok) {
     throw new Error(`Failed to load palettes.json: HTTP ${resp.status}`);
   }
@@ -52,7 +52,7 @@ export async function loadMonetExtractedAssets(): Promise<MonetExtractedAssets> 
   const lutEntries = await Promise.all(
     ERA_ORDER.map(async (era) => {
       // Critical: 1024x32 3D LUT uses flipY=false and LinearFilter with NO mipmaps
-      const tex = await loadTexture(loader, `/assets/extracted/luts/${era}.png`, {
+      const tex = await loadTexture(loader, `./assets/extracted/luts/${era}.png`, {
         flipY: false,
         repeat: false,
         colorSpace: THREE.NoColorSpace,
@@ -64,25 +64,25 @@ export async function loadMonetExtractedAssets(): Promise<MonetExtractedAssets> 
   const luts = Object.fromEntries(lutEntries) as Record<EraId, THREE.Texture>;
 
   const [brushAtlas, brushBump, linenWeave, linenNormal] = await Promise.all([
-    loadTexture(loader, '/assets/extracted/brushes/monet_brush_atlas.png', {
+    loadTexture(loader, './assets/extracted/brushes/monet_brush_atlas.png', {
       flipY: true,
       repeat: false,
       colorSpace: THREE.SRGBColorSpace,
       generateMipmaps: true,
     }),
-    loadTexture(loader, '/assets/extracted/brushes/monet_brush_bump.png', {
+    loadTexture(loader, './assets/extracted/brushes/monet_brush_bump.png', {
       flipY: true,
       repeat: false,
       colorSpace: THREE.NoColorSpace,
       generateMipmaps: true,
     }),
-    loadTexture(loader, '/assets/extracted/canvas/linen_weave.png', {
+    loadTexture(loader, './assets/extracted/canvas/linen_weave.png', {
       flipY: true,
       repeat: true,
       colorSpace: THREE.NoColorSpace,
       generateMipmaps: true,
     }),
-    loadTexture(loader, '/assets/extracted/canvas/linen_normal.png', {
+    loadTexture(loader, './assets/extracted/canvas/linen_normal.png', {
       flipY: true,
       repeat: true,
       colorSpace: THREE.NoColorSpace,
