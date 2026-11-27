@@ -1,0 +1,73 @@
+:root {
+  /* Section 4 — Curated Gamut-Verified Display-P3 OKLCH Palette */
+  --ether-milk-sun: oklch(0.990 0.011 88);
+  --saffron-noon: oklch(0.885 0.145 86);
+  --persimmon-glow: oklch(0.735 0.195 44);
+  --vermilion-silk: oklch(0.655 0.235 30);
+  --camellia-blush: oklch(0.785 0.152 10);
+  --cerulean-air: oklch(0.655 0.145 250);
+  --opal-mist: oklch(0.865 0.095 198);
+  --pistachio-sun: oklch(0.885 0.135 122);
+  --ink-lapis: oklch(0.380 0.135 260);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--ether-milk-sun);
+  color: var(--ink-lapis);
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ether-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--ether-milk-sun);
+}
+
+#cosmos {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ether-stage,
+  #cosmos {
+    cursor: none;
+  }
+}
+
+/* Visually hidden semantic layer for screen readers — zero visible OS font rendering */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
