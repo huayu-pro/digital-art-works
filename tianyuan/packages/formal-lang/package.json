@@ -1,0 +1,17 @@
+{
+  "name": "@tianyuan/formal-lang",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json",
+    "lint": "eslint src tests",
+    "test": "vitest run tests"
+  },
+  "dependencies": {
+    "@tianyuan/shared-abi": "workspace:*"
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TIANYUAN 16-ch NCA & Xu Bing Asemic Morphogenesis Verification</title>
+  </head>
+  <body>
+    <main id="instrument">
+      <canvas id="nca" width="1024" height="512"></canvas>
+      <pre id="status">initializing</pre>
+    </main>
+    <script type="module">
+      import { instantiateTianyuan } from "@tianyuan/vm-tianyuan16";
+      import {
+        reportNcaAsemicError,
+        runNcaAsemicHarness,
+      } from "@tianyuan/gpu-nca/harness/ncaAsemic";
+      runNcaAsemicHarness(() => instantiateTianyuan()).catch(reportNcaAsemicError);
+    </script>
+  </body>
+</html>

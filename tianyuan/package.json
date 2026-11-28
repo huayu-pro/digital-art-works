@@ -1,0 +1,30 @@
+{
+  "name": "tianyuan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "test:unit": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "node scripts/validate-shaders.mjs && eslint .",
+    "assets:check": "pnpm --filter @tianyuan/msdf-pipeline check",
+    "test:e2e": "playwright test",
+    "verify:all": "pnpm run build:wasm && cargo test --workspace --release && pnpm run test:unit && pnpm run typecheck && pnpm run lint && pnpm exec playwright test tests/e2e/ship_gate.spec.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@webgpu/types": "^0.1.71",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.2.2",
+    "vitest": "^4.0.14"
+  }
+}

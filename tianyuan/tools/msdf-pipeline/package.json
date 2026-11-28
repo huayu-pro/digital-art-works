@@ -1,0 +1,26 @@
+{
+  "name": "@tianyuan/msdf-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./generate_atlas": "./generate_atlas.ts",
+    "./extract_moments": "./extract_moments.ts"
+  },
+  "scripts": {
+    "generate": "node --experimental-strip-types cli.ts",
+    "check": "node --experimental-strip-types cli.ts --check",
+    "editorial": "node --experimental-strip-types cli.ts --editorial"
+  },
+  "dependencies": {
+    "@playcanvas/msdfgen-wasm": "0.1.1",
+    "@tianyuan/shared-abi": "workspace:*",
+    "opentype.js": "1.3.4",
+    "pngjs": "7.0.0",
+    "svg-path-properties": "1.3.0"
+  },
+  "devDependencies": {
+    "@types/opentype.js": "1.3.8",
+    "@types/pngjs": "6.0.5"
+  }
+}

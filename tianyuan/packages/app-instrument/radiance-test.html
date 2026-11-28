@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TIANYUAN Radiance Cascades verification</title>
+  </head>
+  <body>
+    <main id="instrument">
+      <canvas id="optics" width="1024" height="512"></canvas>
+      <pre id="status">initializing</pre>
+    </main>
+    <script type="module">
+      import { instantiateTianyuan } from "@tianyuan/vm-tianyuan16";
+      import { reportHarnessError, runRadianceHarness } from "@tianyuan/gpu-optics/harness/radiance";
+      runRadianceHarness(() => instantiateTianyuan()).catch(reportHarnessError);
+    </script>
+  </body>
+</html>

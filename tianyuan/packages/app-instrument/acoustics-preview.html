@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天元 · 2D FDTD 声学仪</title>
+    <style>
+      :root {
+        --paper: #ebe5d8;
+        --ink: #1a1918;
+        --line: #9a9181;
+      }
+      * {
+        box-sizing: border-box;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      body {
+        margin: 0;
+        padding: 14px 18px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Serif SC", "Songti SC", "JetBrains Mono", monospace;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 6px;
+        align-items: center;
+      }
+      button {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        padding: 2px 6px;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      canvas {
+        display: block;
+        border: 1px solid var(--ink);
+        width: 960px;
+        max-width: 100%;
+        height: auto;
+        cursor: crosshair;
+      }
+      #wave-canvas {
+        image-rendering: pixelated;
+        margin-top: 6px;
+      }
+      pre {
+        margin: 8px 0 0;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        font-family: ui-monospace, "JetBrains Mono", monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+      input[type="range"] {
+        accent-color: #b93b2a;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="instrument">
+      <header>
+        <h1>天元 · 2D FDTD 声学仪（160×80 SIMD + 6-Cell PML + 《管子·地员》十二律吕）</h1>
+        <span id="audio-state">AudioContext: init</span>
+      </header>
+      <div class="bar" id="controls-top">
+        <button id="btn-audio" type="button">解锁声场</button>
+        <button id="btn-inst" type="button">乐器：古琴拨弦</button>
+        <button id="btn-tool" type="button">工具：凿墙·砌壁</button>
+        <button id="btn-seal" type="button">砌合北门</button>
+        <button id="btn-carve" type="button">凿开3字孔径</button>
+        <button id="btn-cfl" type="button">0x200B=0xFFFF</button>
+        <button id="btn-clear-p" type="button">清零声压</button>
+        <input id="range-c" type="range" min="32" max="240" value="176" title="FDTD_WAVE_C (0x200B)" />
+        <input id="range-damp" type="range" min="0" max="64" value="12" title="FDTD_DAMPING (0x200C)" />
+      </div>
+      <canvas id="lu-canvas" width="960" height="36"></canvas>
+      <canvas id="wave-canvas" width="960" height="480"></canvas>
+      <pre id="telemetry">initializing...</pre>
+    </main>
+    <script type="module" src="/src/acousticsPreview.ts"></script>
+  </body>
+</html>

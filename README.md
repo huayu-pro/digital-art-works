@@ -14,6 +14,7 @@
 | [`qiwu-between-abyss-and-bloom/`](./qiwu-between-abyss-and-bloom/README.md) | **栖梧 / QIWU**<br>*Between Abyss & Bloom* | React 19, TypeScript, GLSL, Matter.js, GSAP, Lenis, Vite | 全局张力场 `tension` 驱动的四幕剧数字精神装置，支持五语诗学与暗房显影 | [wrenlin.email](https://wrenlin.email) |
 | [`drowned-sleep/`](./drowned-sleep/README.md) | **溺眠：第零重昏迷**<br>*DROWNED SLEEP* | 原生 JS, WebGL2, Canvas 2D, Web Audio API | 零依赖零构建单页装置，3D SDF 光线步进、64 字原创「溺瞳流体」字库与暗房标本导出 | [drowned-sleep.pages.dev](https://drowned-sleep.pages.dev) |
 | [`noon-without-weight/`](./noon-without-weight/README.md) | **白炽正午**<br>*NOON WITHOUT WEIGHT* | TypeScript, WebGL2 (`RGBA16F`), AudioWorklet, Vite | 五重连续物理光学宇宙、6 级 Radiance Cascades GI、《流曦体》晶体字库与声学雕塑 | [GitHub Pages](https://huayu-pro.github.io/digital-art-works/noon-without-weight/) |
+| [`tianyuan/`](./tianyuan/README.md) | **天元 · TIANYUAN-16**<br>*TIANYUAN-16* | TypeScript, Rust→WASM, WebGPU/WGSL, AudioWorklet, Cloudflare Workers | 64 KB 内存即显示的自举 16 位计算机；FDTD 声学、MLS-MPM、TDSE 量子演化、16 通道 NCA、五重景深、阴阳拓印与流年刻漏 | `tianyuan-edge-fabric.wjm694694.workers.dev` |
 
 ---
 
@@ -28,7 +29,16 @@ npm install
 npm run dev
 ```
 
-### 2. `qiwu-between-abyss-and-bloom`
+### 2. `tianyuan`（天元）
+
+```bash
+cd tianyuan
+pnpm install
+pnpm run build:wasm
+pnpm run dev
+```
+
+### 3. `qiwu-between-abyss-and-bloom`
 ```bash
 cd qiwu-between-abyss-and-bloom
 pnpm install

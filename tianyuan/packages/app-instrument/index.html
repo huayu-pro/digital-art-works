@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>天元 · TIANYUAN-16</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        // First-paint tone: low-precision solar altitude for the observer the
+        // instrument infers from the time zone. Once booted, the instrument
+        // re-derives the tone exactly from the sim-wasm ephemeris.
+        var rad = Math.PI / 180;
+        var now = Date.now();
+        var d = now / 86400000 - 10957.5;
+        var tzLon = Math.max(-180, Math.min(180, (-new Date(now).getTimezoneOffset() / 60) * 15));
+        var lon = Math.abs(tzLon - 120) <= 16 ? 116.4074 : tzLon;
+        var lat = (Math.abs(tzLon - 120) <= 30 ? 39.9042 : 35.0) * rad;
+        var g = (357.529 + 0.98560028 * d) * rad;
+        var l = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+        var e = (23.439 - 0.00000036 * d) * rad;
+        var ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l));
+        var dec = Math.asin(Math.sin(e) * Math.sin(l));
+        var ha = (280.46061837 + 360.98564736629 * d + lon) * rad - ra;
+        var alt = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(ha));
+        root.dataset.tone = alt >= 0 ? "day" : "night";
+        // A tap, key or glide that arrives before the instrument is awake is
+        // remembered and honoured on its first live frame.
+        var travel = 0;
+        var lastX = -1;
+        var lastY = -1;
+        var intend = function () {
+          if (root.dataset.stage === undefined) root.dataset.intent = "1";
+        };
+        var glide = function (ev) {
+          if (root.dataset.stage !== undefined || root.dataset.intent === "1") {
+            removeEventListener("pointermove", glide, true);
+            return;
+          }
+          if (lastX >= 0) travel += Math.hypot(ev.clientX - lastX, ev.clientY - lastY);
+          lastX = ev.clientX;
+          lastY = ev.clientY;
+          if (travel >= 24) intend();
+        };
+        addEventListener("pointerdown", intend, { capture: true, once: true });
+        addEventListener("keydown", intend, { capture: true, once: true });
+        addEventListener("wheel", intend, { capture: true, once: true, passive: true });
+        addEventListener("pointermove", glide, true);
+      })();
+    </script>
+    <style>
+      /* Prelude face: Noto Serif SC 2.003 (SIL OFL 1.1), subset to the prelude
+         glyphs: pyftsubset NotoSerifSC-Regular.ttf --flavor=woff2 --no-hinting
+         --layout-features=kern --name-IDs=0,1,2,13,14 --text=<prelude text>.
+         Embedded so the first paint already has its final typography. */
+      @font-face {
+        font-family: "Tianyuan Prelude";
+        src: url(data:font/woff2;base64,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) format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+      }
+      :root {
+        --paper: #dfd8c4;
+        --ink: #100e0b;
+        --ink-rgb: 16, 14, 11;
+        --cinnabar: #a8341f;
+        --gold-rgb: 176, 132, 44;
+        --glow-rgb: 255, 250, 236;
+      }
+      html[data-tone="night"] {
+        --paper: #030304;
+        --ink: #dad2be;
+        --ink-rgb: 218, 210, 190;
+        --cinnabar: #d0553c;
+        --gold-rgb: 214, 176, 92;
+        --glow-rgb: 218, 210, 190;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--paper);
+        transition: background-color 1.2s ease;
+      }
+      #instrument-canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        cursor: crosshair;
+        opacity: 0;
+        transition: opacity 1.6s ease;
+      }
+      html[data-canvas="live"] #instrument-canvas {
+        opacity: 1;
+      }
+      #editorial-canvas {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+      }
+      #instrument-input {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        opacity: 0;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+        color: transparent;
+        caret-color: transparent;
+        outline: none;
+        pointer-events: none;
+      }
+      #status,
+      #sr-narrator,
+      #print-report {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        opacity: 0;
+        pointer-events: none;
+        margin: 0;
+      }
+
+      /* ---- 启卷序幕: borderless title over the living instrument ---- */
+      #prelude {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        user-select: none;
+        color: var(--ink);
+        font-family: "Tianyuan Prelude", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "AR PL UMing CN", serif;
+        font-weight: 400;
+        text-align: center;
+        transition: opacity 1.4s cubic-bezier(0.45, 0, 0.55, 1);
+      }
+      html[data-stage="unfurl"] #prelude {
+        opacity: 0;
+      }
+      html[data-stage="active"] #prelude {
+        opacity: 0;
+        transition-duration: 0.35s;
+      }
+      /* Breathing white at the centre (计白当黑) plus five slow pools of light. */
+      .prelude-aura {
+        position: absolute;
+        inset: -12vmax;
+        background:
+          radial-gradient(ellipse 34vmax 24vmax at 50% 50%, rgba(var(--glow-rgb), 0.52), rgba(var(--glow-rgb), 0) 72%),
+          radial-gradient(circle 26vmax at 22% 30%, rgba(var(--glow-rgb), 0.16), rgba(var(--glow-rgb), 0) 70%),
+          radial-gradient(circle 22vmax at 78% 26%, rgba(var(--gold-rgb), 0.09), rgba(var(--gold-rgb), 0) 70%),
+          radial-gradient(circle 30vmax at 70% 78%, rgba(var(--glow-rgb), 0.12), rgba(var(--glow-rgb), 0) 70%),
+          radial-gradient(circle 18vmax at 30% 74%, rgba(var(--ink-rgb), 0.05), rgba(var(--ink-rgb), 0) 70%),
+          radial-gradient(circle 20vmax at 50% 12%, rgba(var(--gold-rgb), 0.06), rgba(var(--gold-rgb), 0) 70%);
+        animation: prelude-breathe 9s ease-in-out infinite alternate, prelude-drift 120s linear infinite;
+      }
+      html[data-tone="night"] .prelude-aura {
+        background:
+          radial-gradient(ellipse 34vmax 24vmax at 50% 50%, rgba(3, 3, 4, 0.62), rgba(3, 3, 4, 0) 72%),
+          radial-gradient(circle 26vmax at 22% 30%, rgba(var(--glow-rgb), 0.05), rgba(var(--glow-rgb), 0) 70%),
+          radial-gradient(circle 22vmax at 78% 26%, rgba(var(--gold-rgb), 0.06), rgba(var(--gold-rgb), 0) 70%),
+          radial-gradient(circle 30vmax at 70% 78%, rgba(var(--glow-rgb), 0.04), rgba(var(--glow-rgb), 0) 70%),
+          radial-gradient(circle 18vmax at 30% 74%, rgba(var(--gold-rgb), 0.04), rgba(var(--gold-rgb), 0) 70%),
+          radial-gradient(circle 20vmax at 50% 12%, rgba(var(--glow-rgb), 0.04), rgba(var(--glow-rgb), 0) 70%);
+      }
+      /* Floating gold dust: two sparse fields drifting at different depths. */
+      .prelude-aura::before,
+      .prelude-aura::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-repeat: repeat;
+      }
+      .prelude-aura::before {
+        background-image:
+          radial-gradient(circle 1.4px at 12% 18%, rgba(var(--gold-rgb), 0.75), transparent),
+          radial-gradient(circle 1px at 37% 64%, rgba(var(--gold-rgb), 0.6), transparent),
+          radial-gradient(circle 1.6px at 68% 32%, rgba(var(--gold-rgb), 0.7), transparent),
+          radial-gradient(circle 1px at 83% 77%, rgba(var(--gold-rgb), 0.55), transparent),
+          radial-gradient(circle 1.2px at 55% 88%, rgba(var(--gold-rgb), 0.6), transparent);
+        background-size: 340px 300px;
+        animation: prelude-dust-near 46s linear infinite, prelude-twinkle 5.5s ease-in-out infinite alternate;
+      }
+      .prelude-aura::after {
+        background-image:
+          radial-gradient(circle 0.9px at 22% 42%, rgba(var(--gold-rgb), 0.5), transparent),
+          radial-gradient(circle 0.8px at 61% 12%, rgba(var(--gold-rgb), 0.45), transparent),
+          radial-gradient(circle 1px at 88% 58%, rgba(var(--gold-rgb), 0.5), transparent),
+          radial-gradient(circle 0.7px at 44% 81%, rgba(var(--gold-rgb), 0.4), transparent);
+        background-size: 220px 190px;
+        filter: blur(0.6px);
+        animation: prelude-dust-far 74s linear infinite, prelude-twinkle 7.5s ease-in-out -2s infinite alternate;
+      }
+      .prelude-title {
+        position: relative;
+        margin: 0;
+        font-size: clamp(54px, 7.4vw, 116px);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: 0.42em;
+        text-indent: 0.42em;
+        white-space: pre;
+      }
+      .prelude-title::after {
+        content: "";
+        display: block;
+        width: 3.1em;
+        height: 1px;
+        margin: 0.34em auto 0;
+        background: rgba(var(--ink-rgb), 0.62);
+        transform: scaleY(0.5);
+        transform-origin: center;
+      }
+      .prelude-latin {
+        position: relative;
+        margin: 1.4em 0 0;
+        font-size: 10.5px;
+        letter-spacing: 0.18em;
+        text-indent: 0.18em;
+        white-space: pre;
+        opacity: 0.66;
+      }
+      .prelude-epigraph {
+        position: relative;
+        margin: 3.1em 0 0;
+        font-size: clamp(15px, 1.3vw, 19px);
+        letter-spacing: 0.34em;
+        text-indent: 0.34em;
+        opacity: 0.88;
+      }
+      .prelude-invite {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin: 9vh 0 0;
+        font-size: 14px;
+        letter-spacing: 0.36em;
+        white-space: pre;
+        opacity: 0.9;
+      }
+      .prelude-invite::before {
+        content: "";
+        display: block;
+        width: 13px;
+        height: 13px;
+        margin-right: 1.1em;
+        border: 1px solid var(--cinnabar);
+        border-radius: 50%;
+        animation: prelude-ring 3.6s ease-in-out infinite;
+      }
+      html[data-intent="1"] .prelude-invite::before {
+        animation-duration: 0.9s;
+      }
+      .prelude-faint {
+        margin-left: 1.2em;
+        font-size: 11.5px;
+        letter-spacing: 0.16em;
+        opacity: 0.46;
+      }
+      html[data-stage="unfurl"] .prelude-title,
+      html[data-stage="unfurl"] .prelude-epigraph {
+        letter-spacing: 0.62em;
+        filter: blur(5px);
+        transition: letter-spacing 1.4s ease-out, filter 1.4s ease-in;
+      }
+      @keyframes prelude-breathe {
+        from { opacity: 0.82; }
+        to { opacity: 1; }
+      }
+      @keyframes prelude-drift {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes prelude-dust-near {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-340px, -300px, 0); }
+      }
+      @keyframes prelude-dust-far {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(220px, -190px, 0); }
+      }
+      @keyframes prelude-twinkle {
+        from { opacity: 0.45; }
+        to { opacity: 1; }
+      }
+      @keyframes prelude-ring {
+        0%, 100% { transform: scale(0.84); opacity: 0.5; }
+        50% { transform: scale(1.12); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .prelude-aura,
+        .prelude-aura::before,
+        .prelude-aura::after,
+        .prelude-invite::before {
+          animation: none;
+        }
+      }
+      @media print {
+        @page {
+          size: landscape;
+          margin: 8mm;
+        }
+        html,
+        body {
+          width: auto;
+          height: auto;
+          overflow: visible;
+          background: #ffffff !important;
+          color: #000000 !important;
+        }
+        #instrument-canvas,
+        #editorial-canvas,
+        #instrument-input,
+        #prelude,
+        #status,
+        #sr-narrator {
+          display: none !important;
+        }
+        #print-report {
+          display: block !important;
+          position: static !important;
+          width: auto !important;
+          height: auto !important;
+          overflow: visible !important;
+          clip-path: none !important;
+          opacity: 1 !important;
+          padding: 3mm;
+          font-family: "IBM Plex Mono", "Courier New", "Noto Serif CJK SC", monospace;
+          font-size: 4.1pt;
+          line-height: 1.05;
+          white-space: pre;
+          color: #000000 !important;
+          background: #ffffff !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="instrument-canvas" aria-hidden="true"></canvas>
+    <canvas id="editorial-canvas" aria-hidden="true"></canvas>
+    <input
+      id="instrument-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="Tianyuan Formal Calculus Input"
+    />
+    <div id="sr-narrator" role="status" aria-live="polite" aria-atomic="true"></div>
+    <pre id="print-report" aria-hidden="true"></pre>
+    <div id="prelude">
+      <div class="prelude-aura" aria-hidden="true"></div>
+      <h1 class="prelude-title" aria-label="天元">天  元</h1>
+      <p class="prelude-latin" lang="en" aria-hidden="true">T I A N Y U A N · C O M P U T A B L E   C O S M O S</p>
+      <p class="prelude-epigraph">内存即画卷 · 几何即声腔 · 触碰即演化</p>
+      <p class="prelude-invite">轻 触 入 画<span class="prelude-faint">或按 ? 展阅图谱</span></p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

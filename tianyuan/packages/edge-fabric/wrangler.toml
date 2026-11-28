@@ -1,0 +1,18 @@
+name = "tianyuan-edge-fabric"
+main = "src/ShardDurableObject.ts"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[assets]
+directory = "../app-instrument/dist"
+binding = "ASSETS"
+run_worker_first = ["/edge", "/edge/*"]
+
+[durable_objects]
+bindings = [
+  { name = "TIANYUAN_SHARD", class_name = "ShardDurableObject" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ShardDurableObject"]

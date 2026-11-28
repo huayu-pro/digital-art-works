@@ -1,0 +1,26 @@
+{
+  "name": "@tianyuan/app-instrument",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config vite.config.ts",
+    "dev": "vite --config vite.config.ts",
+    "preview": "vite preview --config vite.config.ts",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json",
+    "lint": "eslint src vite.config.ts"
+  },
+  "dependencies": {
+    "@tianyuan/audio-fdtd": "workspace:*",
+    "@tianyuan/edge-fabric": "workspace:*",
+    "@tianyuan/formal-lang": "workspace:*",
+    "@tianyuan/gpu-nca": "workspace:*",
+    "@tianyuan/gpu-optics": "workspace:*",
+    "@tianyuan/gpu-physics": "workspace:*",
+    "@tianyuan/host-bus": "workspace:*",
+    "@tianyuan/perception": "workspace:*",
+    "@tianyuan/shared-abi": "workspace:*",
+    "@tianyuan/sim-wasm": "workspace:*",
+    "@tianyuan/vm-tianyuan16": "workspace:*"
+  }
+}

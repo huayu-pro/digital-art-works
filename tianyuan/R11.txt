@@ -1,0 +1,50 @@
+请先完整阅读根目录 `AGENT.md` 与当前 `packages/gpu-optics`、`packages/gpu-physics`、`packages/vm-tianyuan16` 代码，严格遵守全部反降级、零占位与性能预算铁律。
+
+【本轮目标】
+彻底终结当前画面“扁平二维纸片感 + 5px 垂直条码噪声 + 4D 高光死白过曝 + 孤立矩形框”四大审美硬伤，搭建电影级东方立体空间架构：
+1. 从数学底层根除全屏 5px 垂直栅栏伪影与空白区字符闪烁，恢复“计白当黑”的纯净呼吸感；
+2. 构建**五重光学空间景深（Five-Strata Optical Depth）**：远穹烟岚、生宣微凹凸石地、2.5D 拔高浮雕建筑、穿窗丁达尔体积光束与前景浮游金尘，配合 3D 鼠标微视差倾角与 `0.14 Hz` 宇宙自然呼吸律动；
+3. 以 AgX 光谱压光重塑 4D 多胞体、MLS-MPM 松烟流墨与 TDSE 量子波的通透质感，并用 4 套《营造法式》古典声光殿宇取代中央简陋单矩形。
+
+【核心技术与工具栈】
+- WebGPU WGSL 多层合成管线（全量接入 `naga` 零警告校验，所有 Uniform/Storage 严格 16-byte 对齐）
+- Void-and-Cluster `64×64` 确定性蓝噪声纹理（由 `packages/shared-abi` `Xoshiro256++` 初始化生成）
+- 2.5D Height-Field Architectural Extrusion + Screen-Space Contact AO（由 `0x3000..0x5FFF` 建筑密度实时生成连续高程图与石刻斜面倒角法线）
+- 32-Step Volumetric Light Shaft Raymarching（沿 `SceneSdfTex` 步进叠加 Beer-Lambert 空气透视散射，模拟穿过门洞/双缝的丁达尔体积光柱）
+- Troy Sobotka AgX 光谱滚降映射（8 波段 CIE 1931 → Linear Rec.2020 → AgX Inset/Outset → sRGB）
+- 3D Parallax Projection Rig（临界阻尼弹簧驱动 `±3.2°` 轻柔俯仰/偏航视差矩阵，含 `prefers-reduced-motion` 自动衰减）
+
+【必须创建或重构的精确文件清单】
+1. `packages/gpu-optics/src/textures/XuanPaperGenerator.ts` & `src/shaders/xuan_paper_bake.wgsl`：
+   - 初始化时一次性在 GPU 烘焙 `512×512` 无缝“楮皮生宣”物理贴图（`R`: 纤维微高度、`G`: 纤维方向、`B`: 毛细吸墨孔隙率、`A`: 暖纸浆色温微变），VRAM `<= 2 MB`；
+   - 让斜射光照掠过纸面产生肉眼可见却极度克制的宣纸浮雕质感，彻底告别冰冷死灰底色。
+2. `packages/gpu-optics/src/shaders/rd_ascii_quantize.wgsl` & `src/shaders/msdf_wear_render.wgsl` & `src/shaders/spectral_tonemap.wgsl`（深度净化）：
+   - **根除 5px 垂直条码**：
+     * MSDF 图集采样强制半纹素内缩 `clamp(localUV, 0.5/atlasSize, 1.0 - 0.5/atlasSize)`，杜绝横向纹素溢色；
+     * 确立**留白寂静门限（Zero-Ink Silence Gate）**：与基底宣纸反射率差值 `< 0.035` 且 RAM 为 `0x0000` 的格子强制映射为纯空白 `glyph_id = 0`；
+     * Sobel 结构张量按字符物理宽高比归一化（`Gx *= cellH / cellW`），并叠加 `64×64` 蓝噪声微扰打破 `ZZZZ/LLLL/AAAA` 大片重复坍缩，字符集重构为具东方金石气韵的阶梯（`· ˙ ∘` → `一 丨 丿 丶` → 篆意折笔 → 宋刻密字）；
+     * 引入**亚像素解析抗摩尔纹滤波**：当每字物理宽 `< 7px` 时平滑展宽 SDF 过渡带宽并收敛至解析平均墨度，1× 总览如古版铜刻般沉静无闪烁。
+   - **AgX 温润压光**：彻底消除 4D 多胞体 `4.97%` 纯白裁剪，高光柔化为泥金象牙辉光（全屏 `>= 252` 死白像素 `< 0.5%`）。
+3. `packages/gpu-optics/src/shaders/volumetric_depth_strata.wgsl` & `src/DepthStrataController.ts`：
+   - **五重景深与立体层次合成**：
+     * **Layer 0 远穹烟岚层（`z = -3.0`, 视差 `0.12×`）**：极淡墨韵远山轮廓（分形脊线）+ 缓慢流转的星宿微芒 + Beer-Lambert 指数空气透视雾岚（随昼夜太阳高度角在暖米岚烟与深松墨夜雾间自然呼吸）；
+     * **Layer 1 生宣石地层（`z = -1.5`, 视差 `0.42×`）**：承接上层古殿投下的斜向软阴影、FDTD 声波焦散水纹与 MLS-MPM 浸墨底韵；
+     * **Layer 2 2.5D 立体碑殿主层（`z = 0.0`, 视差 `1.0×`）**：为 `0x3000..0x5FFF` 建筑壁面赋予真实物理高度与石刻斜面法线，生成贴地接触环境光遮蔽（Contact AO）与斜向立面投影，并从门洞/双缝缺口沿 Radiance Cascades 主光方向实时步进渲染 **32 步丁达尔穿窗体积光束（Volumetric God Rays）**；
+     * **Layer 3 前景浮游金尘层（`z = +0.85`, 视差 `1.32×`）**：256 粒确定性飘浮的矿物金砂/松烟微尘（GPU Instanced），穿过体积光束时自动被照亮闪烁微弱焦外光斑（Optical Bokeh），赋予空间触手可及的深邃空气感；
+     * **宇宙自然呼吸律动（Organic Respiration）**：引入基于 `TIANYUAN-16` 周期与黄金比例的无理数慢呼吸相位（周期 `~7.14s`, `0.14 Hz`），令体积光束强度、烟岚浓度与烛光色温如生命呼吸般极其轻柔地起伏。
+4. `packages/gpu-physics/src/shaders/mls_mpm.wgsl` & `so4_polychoron.wgsl` & `tdse_split_step.wgsl`（通透化重塑）：
+   - `mls_mpm.wgsl`：废除生硬矩形色块边界，改用生宣毛细羽化衰减，材料 0 呈五色松烟墨流、材料 1 断裂带沿主应力线浮现纤细**泥金“金缮”裂脉**；
+   - `so4_polychoron.wgsl`：加入 4D 超深度 `$w$-Depth` 景深衰减——远维棱线退隐为淡石青银尖细丝，近截面交线呈锐利松烟与泥金微光；
+   - `tdse_split_step.wgsl`：暖生宣底上以透明矿物水彩（石青 ↔ 宣白 ↔ 辰砂）晕染复相位干涉，波节彻底澄净留白。
+5. `packages/vm-tianyuan16/asm/boot_kernel.asm` & `packages/gpu-optics/src/architecturalPresets.ts`：
+   - 编排宋刻本“天地头”黄金留白边距，并在 `0x3000..0x5FFF` 内置 4 套真实改变声腔共振与光影走廊的《营造法式》建筑平面对：`太液回廊`（双缝声光庭院）、`明堂辟雍`（天圆地方驻波坛）、`浑天仪象`（交错弧形子午阵）、`空山石室`（非对称枯山水残碑）。
+
+【硬性禁止事项】
+- 禁止用静态 PNG 阴影图或 CSS `box-shadow` 假装立体纵深；2.5D 建筑浮雕、Contact AO 与穿窗体积光束必须 100% 源自实时 `0x3000..0x5FFF` 内存几何与 `SceneSdfTex`。
+- 禁止为增加呼吸感引入高频率刺眼闪烁或 `Math.random()` 抖动；呼吸律动必须低频、平滑、确定性。
+
+【自动化验收命令与定量标准】
+运行 `pnpm run build:wasm && pnpm run lint && pnpm run test:unit && pnpm run test:e2e`，100% 通过：
+1. **反垂直栅栏 FFT 门禁**：`S=0.00 / -6.00 / -3.59` 空白纸带实测列标准差 `col_std < 8.0` 且 `col_std / row_std < 2.2`。
+2. **五重景深视差量化断言**：Playwright 将鼠标从视口左缘平滑移至右缘，截取远/中/近景采样带做互相关位移测定，断言远景位移 `< 中景位移 < 前景浮尘位移`（真实多层立体视差成立）。
+3. **高光防死白与性能预算**：4D `S=+1.92` 纯白像素占比 `< 0.5%`，阳刻宣纸满足 `R > G > B` 且 `R - B >= 12`；4K 全开五重景深 + 体积光束总帧耗严格 `<= 16.0 ms`，VRAM `<= 320 MB`。

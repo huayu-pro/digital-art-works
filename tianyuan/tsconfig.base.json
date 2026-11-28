@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vitest/globals", "@webgpu/types"],
+    "baseUrl": ".",
+    "paths": {
+      "@tianyuan/shared-abi": ["packages/shared-abi/src/index.ts"],
+      "@tianyuan/vm-tianyuan16": ["packages/vm-tianyuan16/ts/index.ts"],
+      "@tianyuan/gpu-optics": ["packages/gpu-optics/src/index.ts"],
+      "@tianyuan/gpu-physics": ["packages/gpu-physics/src/index.ts"],
+      "@tianyuan/gpu-nca": ["packages/gpu-nca/src/index.ts"],
+      "@tianyuan/sim-wasm": ["packages/sim-wasm/ts/index.ts"],
+      "@tianyuan/audio-fdtd": ["packages/audio-fdtd/src/index.ts"],
+      "@tianyuan/formal-lang": ["packages/formal-lang/src/index.ts"],
+      "@tianyuan/host-bus": ["packages/host-bus/src/index.ts"],
+      "@tianyuan/perception": ["packages/perception/src/index.ts"],
+      "@tianyuan/edge-fabric": ["packages/edge-fabric/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/ts/**/*.ts",
+    "packages/*/tests/**/*.ts",
+    "packages/*/vite.config.ts",
+    "tests/**/*.ts",
+    "tools/msdf-pipeline/**/*.ts",
+    "packages/gpu-optics/harness/**/*.ts",
+    "packages/gpu-physics/harness/**/*.ts",
+    "packages/gpu-nca/harness/**/*.ts",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": ["node_modules", "packages/vm-tianyuan16/pkg", "packages/audio-fdtd/pkg", "packages/sim-wasm/pkg"]
+}

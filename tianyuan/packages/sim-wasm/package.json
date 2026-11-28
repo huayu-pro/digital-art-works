@@ -1,0 +1,19 @@
+{
+  "name": "@tianyuan/sim-wasm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./ts/index.ts",
+    "./pkg/*": "./pkg/*"
+  },
+  "types": "./ts/index.ts",
+  "scripts": {
+    "build": "bash ../../scripts/build-wasm.sh",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json",
+    "lint": "eslint ts tests"
+  },
+  "dependencies": {
+    "@tianyuan/shared-abi": "workspace:*"
+  }
+}

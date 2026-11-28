@@ -1,0 +1,19 @@
+{
+  "name": "@tianyuan/audio-fdtd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worklet": "./src/fdtdWorklet.ts",
+    "./pkg/*": "./pkg/*"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json",
+    "lint": "eslint src tests"
+  },
+  "dependencies": {
+    "@tianyuan/shared-abi": "workspace:*"
+  }
+}

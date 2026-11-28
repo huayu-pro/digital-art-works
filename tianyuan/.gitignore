@@ -1,0 +1,8 @@
+node_modules/
+dist/
+target/
+test-results/
+.venv/
+*.log
+*.mp4
+.DS_Store

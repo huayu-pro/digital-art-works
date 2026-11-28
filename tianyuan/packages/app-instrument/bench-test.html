@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TIANYUAN 4K optical benchmark</title>
+  </head>
+  <body>
+    <main id="instrument">
+      <canvas id="optics" width="3840" height="2160" style="width:480px;height:270px"></canvas>
+      <pre id="status">initializing</pre>
+    </main>
+    <script type="module">
+      import "@tianyuan/gpu-optics/harness/bench";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "@tianyuan/gpu-optics",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./harness/*": "./harness/*"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@tianyuan/shared-abi": "workspace:*"
+  }
+}

@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+  "packages/shared-abi/rust",
+  "packages/vm-tianyuan16",
+  "packages/audio-fdtd/rust",
+  "packages/sim-wasm",
+  "tools/shader-lint",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

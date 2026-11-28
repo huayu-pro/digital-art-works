@@ -1,0 +1,37 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_cosmicclockhandle_free: (a: number, b: number) => void;
+export const cosmicclockhandle_advanceDays: (a: number, b: number) => number;
+export const cosmicclockhandle_binIndicesU32: (a: number) => [number, number];
+export const cosmicclockhandle_binMetaU32: (a: number) => [number, number];
+export const cosmicclockhandle_drainIntercalaryDrift: (a: number) => number;
+export const cosmicclockhandle_jdUt: (a: number) => number;
+export const cosmicclockhandle_new: (a: number, b: number, c: number) => number;
+export const cosmicclockhandle_rebuildStarField: (a: number) => void;
+export const cosmicclockhandle_restoreState: (a: number, b: number, c: number) => void;
+export const cosmicclockhandle_setJdUt: (a: number, b: number) => void;
+export const cosmicclockhandle_snapshotJson: (a: number) => [number, number];
+export const cosmicclockhandle_starRecordsF32: (a: number) => [number, number];
+export const cosmicclockhandle_totalIntercalaryDrift: (a: number) => number;
+export const cosmicclockhandle_xiuRaRadF32: (a: number) => [number, number];
+export const datetimeToJd: (a: number, b: number, c: number, d: number, e: number, f: number) => number;
+export const findCriticalImpactParameter: (a: number, b: number) => number;
+export const findSolarTermJdUt: (a: number, b: number) => number;
+export const ganzhiJson: (a: number, b: number) => [number, number];
+export const hexagramSquareCircleRoundTrip: (a: number) => number;
+export const huangjiRoundTripYear: (a: number) => number;
+export const integrateSchwarzschildBatch: (a: number, b: number, c: number, d: number) => [number, number];
+export const jdToDatetimeJson: (a: number) => [number, number];
+export const solarAltitudeDeg: (a: number, b: number, c: number) => number;
+export const solarApparentLongitudeDeg: (a: number) => number;
+export const solarTermIndex: (a: number) => number;
+export const solarTermName: (a: number) => [number, number];
+export const starCatalogCount: () => number;
+export const starHorizontalJson: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_free: (a: number, b: number, c: number) => void;
+export const __wbindgen_malloc: (a: number, b: number) => number;
+export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+export const __externref_table_dealloc: (a: number) => void;
+export const __wbindgen_start: () => void;
