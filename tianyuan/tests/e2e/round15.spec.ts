@@ -33,6 +33,7 @@ interface R15Snapshot {
   polarity: {
     mmioTarget: number;
     displayValue: number;
+    updatedAtMs: number;
     from: number;
     to: number;
     startedAtMs: number;
@@ -80,9 +81,19 @@ test.describe("Round 15 · 阴阳拓印", () => {
       inst.setPolarityForTest(true);
       const started = performance.now();
       for (let i = 0; i < 60; i += 1) {
-        await new Promise((resolve) => requestAnimationFrame(resolve));
+        // The rAF timestamp is the frame's own clock, so the sample times
+        // stay consistent with the instrument's tick.
+        await new Promise<number>((resolve) => requestAnimationFrame(resolve));
         const s = inst.getR15Snapshot();
-        out.push({ t: performance.now() - started, value: s.polarity.displayValue, contrast: s.polarity.hudContrast });
+        // The sample is timestamped with the moment the *value* was
+        // computed, not with the moment it was read: the instrument's tick
+        // and the sampler run on the same frame clock but not necessarily in
+        // the same frame.
+        out.push({
+          t: s.polarity.updatedAtMs - started,
+          value: s.polarity.displayValue,
+          contrast: s.polarity.hudContrast,
+        });
       }
       return out;
     });
@@ -93,12 +104,26 @@ test.describe("Round 15 · 阴阳拓印", () => {
     expect(first.value).toBeLessThan(1);
     expect(last.value).toBeGreaterThan(first.value);
 
-    // No jump: every consecutive step stays below a twentieth of the range.
+    // No jump. The Hermite's peak rate is 1.5 / 750 ms = 2.0 per second, so
+    // the *rate* is the frame-rate-independent measure of continuity: a real
+    // jump would show up as an instantaneous step, not as a fast ramp.
+    let maxRate = 0;
     let maxStep = 0;
     for (let i = 1; i < samples.length; i += 1) {
-      maxStep = Math.max(maxStep, Math.abs(samples[i]!.value - samples[i - 1]!.value));
+      const delta = Math.abs(samples[i]!.value - samples[i - 1]!.value);
+      const dt = Math.max(1, samples[i]!.t - samples[i - 1]!.t) / 1000;
+      maxStep = Math.max(maxStep, delta);
+      maxRate = Math.max(maxRate, delta / dt);
     }
-    expect(maxStep).toBeLessThan(0.05);
+    expect(maxRate).toBeLessThan(3.0);
+    expect(maxStep).toBeLessThan(0.4);
+
+    // The whole inversion takes the contracted 750 ms (with a generous
+    // tolerance for the frame quantisation).
+    const settledSample = samples.find((s) => s.value > 0.995);
+    expect(settledSample).toBeDefined();
+    expect(settledSample!.t).toBeGreaterThan(500);
+    expect(settledSample!.t).toBeLessThan(1200);
 
     // The HUD contrast never collapses, at any point of the transition.
     for (const sample of samples) {

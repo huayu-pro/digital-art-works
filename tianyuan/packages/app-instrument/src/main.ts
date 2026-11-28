@@ -584,6 +584,26 @@ async function bootInstrument(): Promise<void> {
   let ribbonRect: RibbonRect = layoutRibbon({ cssWidth: 1280, cssHeight: 720, frames: CHRONOMETER_FRAMES });
   let ribbonPointerId = -1;
   const RIBBON_CINNABAR = editorialRgb("#b03a22");
+  // Round 15 hot path: the wave uniforms and the telemetry sample are reused
+  // objects, so the render loop allocates nothing per frame.
+  const polarityWaveOptions = { originX: 0.5, originY: 0.5, progress: 1, from: 0, to: 0 };
+  const polarityWaveUniforms = {
+    originX: 0.5,
+    originY: 0.5,
+    radius: 0,
+    feather: 0.085,
+    from: 0,
+    to: 0,
+  };
+  const telemetrySample = {
+    frameIndex: 0,
+    entropyBits: 0,
+    ramMutationCount: 0,
+    pressurePeak: 0,
+    crackleSerial: 0,
+    collapseSerial: 0,
+    physicalHash: 0,
+  };
   const archiver = new PolyglotArchiver(assets);
   const governor = new AdaptiveGovernor({
     onTierChanged: (next) => {
@@ -2881,15 +2901,11 @@ async function bootInstrument(): Promise<void> {
         timeTravel.recordFrame(vm, extra);
         // Round 15: the 流年刻漏 telemetry. Every marked event is a measured
         // quantity, never a decoration on a timer.
-        chronometer.onFrameRecorded({
-          frameIndex: extra.frameIndex,
-          entropyBits: screenEntropyBits(vm.views().ram),
-          ramMutationCount: 0,
-          pressurePeak: 0,
-          crackleSerial: Number(vm.handle.faultCells ?? 0),
-          collapseSerial: extra.tdseCollapseSeq,
-          physicalHash: 0,
-        });
+        telemetrySample.frameIndex = extra.frameIndex;
+        telemetrySample.entropyBits = screenEntropyBits(vm.views().ram);
+        telemetrySample.crackleSerial = Number(vm.handle.faultCells ?? 0);
+        telemetrySample.collapseSerial = extra.tdseCollapseSeq;
+        chronometer.onFrameRecorded(telemetrySample);
 
         if (env.phase === "IGNITING") {
           acoustic.setMasterGain(1.25 * env.acousticGainFactor);
@@ -2964,13 +2980,12 @@ async function bootInstrument(): Promise<void> {
         polarityTransition.durationMs > 0
           ? Math.min(1, Math.max(0, (t0 - polarityTransition.startedAtMs) / polarityTransition.durationMs))
           : 1;
-      const polarityWave = computePolarityWave({
-        originX: polarityWaveOriginX,
-        originY: polarityWaveOriginY,
-        progress: waveProgress,
-        from: polarityTransition.from,
-        to: polarityTransition.to,
-      });
+      polarityWaveOptions.originX = polarityWaveOriginX;
+      polarityWaveOptions.originY = polarityWaveOriginY;
+      polarityWaveOptions.progress = waveProgress;
+      polarityWaveOptions.from = polarityTransition.from;
+      polarityWaveOptions.to = polarityTransition.to;
+      const polarityWave = computePolarityWave(polarityWaveOptions, polarityWaveUniforms);
 
       // Round 15: pausing the VM unfurls the 流年刻漏 ribbon; resuming folds
       // it away again.
@@ -3531,6 +3546,7 @@ async function bootInstrument(): Promise<void> {
         polarity: {
           mmioTarget: ram[MMIO.POLARITY_INVERT] ?? 0,
           displayValue: polarityController.displayPolarity,
+          updatedAtMs: polarityController.lastUpdateMs,
           from: transition.from,
           to: transition.to,
           startedAtMs: transition.startedAtMs,

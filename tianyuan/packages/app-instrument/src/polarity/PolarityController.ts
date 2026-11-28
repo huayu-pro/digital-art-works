@@ -61,6 +61,13 @@ export class PolarityController {
   private lastNowMs = 0;
   /** Serial of the last completed transition, for telemetry. */
   private transitionSerial = 0;
+  private readonly transitionStateCache: {
+    display: number;
+    from: number;
+    to: number;
+    startedAtMs: number;
+    durationMs: number;
+  } = { display: 0, from: 0, to: 0, startedAtMs: 0, durationMs: POLARITY_TRANSITION_MS };
 
   public constructor(initialWord = 0) {
     this.mmioWord = initialWord & 0xffff;
@@ -135,14 +142,18 @@ export class PolarityController {
     return this.lastNowMs;
   }
 
+  /**
+   * The transition state. The object is reused and mutated in place: the
+   * render loop reads it every frame, and a fresh object per frame would
+   * add measurable GC pressure to the hot path.
+   */
   public get transitionState(): PolarityTransitionState {
-    return {
-      display: this.display,
-      from: this.from,
-      to: this.to,
-      startedAtMs: this.startedAtMs,
-      durationMs: this.durationMs,
-    };
+    this.transitionStateCache.display = this.display;
+    this.transitionStateCache.from = this.from;
+    this.transitionStateCache.to = this.to;
+    this.transitionStateCache.startedAtMs = this.startedAtMs;
+    this.transitionStateCache.durationMs = this.durationMs;
+    return this.transitionStateCache;
   }
 
   /** World materials at the current display polarity. */

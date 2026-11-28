@@ -53,20 +53,33 @@ export function polarityWaveMaxRadius(originX: number, originY: number, aspect =
  * the world is at rest (`progress >= 1`) the front has left the field and
  * every pixel reads the target polarity.
  */
-export function computePolarityWave(options: {
-  readonly originX: number;
-  readonly originY: number;
-  readonly progress: number;
-  readonly from: number;
-  readonly to: number;
-  readonly feather?: number;
-  readonly aspect?: number;
-}): PolarityWaveUniforms {
+export function computePolarityWave(
+  options: {
+    readonly originX: number;
+    readonly originY: number;
+    readonly progress: number;
+    readonly from: number;
+    readonly to: number;
+    readonly feather?: number;
+    readonly aspect?: number;
+  },
+  target?: PolarityWaveUniforms,
+): PolarityWaveUniforms {
   const aspect = options.aspect ?? POLARITY_WAVE_ASPECT;
   const feather = options.feather ?? DEFAULT_POLARITY_WAVE_FEATHER;
   const progress = Math.min(1, Math.max(0, options.progress));
   const maxRadius = polarityWaveMaxRadius(options.originX, options.originY, aspect);
   const radius = progress * (maxRadius + feather);
+  if (target !== undefined) {
+    // The hot path reuses one object; the render loop must not allocate.
+    (target as { originX: number }).originX = options.originX;
+    (target as { originY: number }).originY = options.originY;
+    (target as { radius: number }).radius = radius;
+    (target as { feather: number }).feather = feather;
+    (target as { from: number }).from = options.from;
+    (target as { to: number }).to = options.to;
+    return target;
+  }
   return {
     originX: options.originX,
     originY: options.originY,

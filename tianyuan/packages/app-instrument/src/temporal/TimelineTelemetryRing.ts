@@ -222,11 +222,13 @@ export class TimelineTelemetryRing {
   }
 
   public snapshot(): TimelineTelemetrySnapshot {
+    // The marks array is handed out as-is: the ribbon reads it every frame
+    // and a copy would add GC pressure to the hot path.
     return {
       slots: this.count,
       oldestFrame: this.oldestFrame,
       newestFrame: this.newestFrame,
-      events: [...this.marks],
+      events: this.marks,
     };
   }
 }

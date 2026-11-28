@@ -1,0 +1,44 @@
+{
+  "backend": "webgpu",
+  "adapter": "intel gen-12lp ",
+  "canvasWidth": 1280,
+  "canvasHeight": 720,
+  "domNodes": 23,
+  "frameCostMs": {
+    "p50": 17.134999990463257,
+    "p95": 20.974999964237213,
+    "min": 14.835000038146973,
+    "max": 22.26500004529953
+  },
+  "vramBytes": 153768448,
+  "vramMiB": 146.64501953125,
+  "acoustic": {
+    "state": "running",
+    "blockCount": 3140,
+    "peakAbs": 0.6018288731575012,
+    "droppedCommands": 0
+  },
+  "polarity": {
+    "mmioTarget": 65535,
+    "displayValue": 1,
+    "updatedAtMs": 10045.04500001669,
+    "from": 0,
+    "to": 1,
+    "startedAtMs": 3828.524999976158,
+    "durationMs": 750,
+    "hudContrast": 12.762556589353512
+  },
+  "chronometer": {
+    "open": false,
+    "seeking": false,
+    "cursorFrame": 322,
+    "headFrame": 322,
+    "anchorFrame": -1,
+    "compareOpen": false,
+    "ramHash": "ce401422",
+    "physicalHash": "dc4a6427",
+    "branchSerial": 0,
+    "restoreSerial": 0,
+    "retainedFrames": 322
+  }
+}

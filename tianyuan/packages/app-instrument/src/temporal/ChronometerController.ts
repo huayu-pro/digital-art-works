@@ -79,6 +79,35 @@ export class ChronometerController {
     crackle: 0,
     collapse: 0,
   };
+  private readonly snapshotCache: {
+    open: boolean;
+    cursorFrame: number;
+    headFrame: number;
+    anchorFrame: number;
+    compareOpen: boolean;
+    seeking: boolean;
+    seekState: ChronometerSeekState;
+    branchSerial: number;
+    restoreSerial: number;
+    ramHash: string;
+    physicalHash: string;
+    lastError: string;
+    retainedFrames: number;
+  } = {
+    open: false,
+    cursorFrame: 0,
+    headFrame: 0,
+    anchorFrame: -1,
+    compareOpen: false,
+    seeking: false,
+    seekState: "idle",
+    branchSerial: 0,
+    restoreSerial: 0,
+    ramHash: "",
+    physicalHash: "",
+    lastError: "",
+    retainedFrames: 0,
+  };
 
   public attachHost(host: ChronometerHost): void {
     this.host = host;
@@ -232,20 +261,21 @@ export class ChronometerController {
   }
 
   public snapshot(): ChronometerSnapshot {
-    return {
-      open: this.opened,
-      cursorFrame: this.cursorFrame,
-      headFrame: this.headFrame,
-      anchorFrame: this.anchorFrame,
-      compareOpen: this.compareOpen,
-      seeking: this.seekState === "seeking",
-      seekState: this.seekState,
-      branchSerial: this.branchSerial,
-      restoreSerial: this.restoreSerial,
-      ramHash: this.host?.ramHash() ?? "",
-      physicalHash: this.host?.physicalHash() ?? "",
-      lastError: this.lastError,
-      retainedFrames: this.telemetry.retainedFrames,
-    };
+    // One reused object: the ribbon reads the snapshot every frame.
+    const s = this.snapshotCache;
+    s.open = this.opened;
+    s.cursorFrame = this.cursorFrame;
+    s.headFrame = this.headFrame;
+    s.anchorFrame = this.anchorFrame;
+    s.compareOpen = this.compareOpen;
+    s.seeking = this.seekState === "seeking";
+    s.seekState = this.seekState;
+    s.branchSerial = this.branchSerial;
+    s.restoreSerial = this.restoreSerial;
+    s.ramHash = this.host?.ramHash() ?? "";
+    s.physicalHash = this.host?.physicalHash() ?? "";
+    s.lastError = this.lastError;
+    s.retainedFrames = this.telemetry.retainedFrames;
+    return s;
   }
 }
