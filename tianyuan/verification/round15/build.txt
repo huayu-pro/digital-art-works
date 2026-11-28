@@ -1,0 +1,38 @@
+$ vite build --config vite.config.ts
+vite v7.3.8 building client environment for production...
+transforming...
+
+new URL("../node_modules/@mediapipe/tasks-vision/wasm", import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.
+✓ 156 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/headTrackWorker-xiGfg8oh.js          6.39 kB
+dist/assets/micCaptureWorklet-C2nNybaG.js        8.24 kB
+dist/assets/micProcessorWorker-BmCdfL8-.js      10.12 kB
+dist/assets/fdtdWorklet-CN9oHHtD.js             20.23 kB
+dist/index.html                                 23.30 kB │ gzip:  11.74 kB
+dist/assets/song_caisson.nca-CXj-opR4.bin       25.09 kB
+dist/assets/stele_lattice.nca-_-8FPuBI.bin      25.09 kB
+dist/assets/taiji_manifold.nca-DGHEu-N7.bin     25.09 kB
+dist/assets/atlas-layer-0-CS88nWTn.png          30.44 kB
+dist/assets/glyph_rd_buckets-CNGvOB3q.bin       33.28 kB
+dist/assets/editorial-atlas-C8a4bP80.json       39.21 kB │ gzip:  10.43 kB
+dist/assets/audio_fdtd-CKbZk0hf.wasm            59.33 kB │ gzip:  22.53 kB
+dist/assets/sim_wasm_bg-f0MH_COR.wasm          127.47 kB │ gzip:  55.51 kB
+dist/assets/vision_bundle-QATu9vpd.js          154.62 kB
+dist/assets/vm_tianyuan16_bg-DI8GSKpW.wasm     181.15 kB │ gzip:  66.51 kB
+dist/assets/atlas-layer-1-B1PchIoc.png         436.26 kB
+dist/assets/glyph_rd_lut-B11HqSg1.bin          912.45 kB
+dist/assets/atlas-layer-5-CrAMaNqc.png       1,396.81 kB
+dist/assets/atlas-layer-2-D3MTNJ1i.png       1,831.98 kB
+dist/assets/atlas-layer-3-DSE2NBQ5.png       2,467.24 kB
+dist/assets/atlas-layer-4-tf8nvrhR.png       2,630.26 kB
+dist/assets/editorial-atlas-Ce3Jy0sF.png     3,249.06 kB
+dist/assets/main-BcxtL1K9.js                     4.05 kB │ gzip:   1.93 kB │ map:    14.69 kB
+dist/assets/index-DeaHk6Bp.js                1,217.94 kB │ gzip: 355.92 kB │ map: 3,394.41 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.97s

@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.12 /home/huayu/Agent工作区/ClaudeCode/ASSCI站
+
+
+ Test Files  35 passed (35)
+      Tests  251 passed (251)
+   Start at  09:27:04
+   Duration  3.62s (transform 5.90s, setup 0ms, import 9.48s, tests 9.78s, environment 4ms)
+

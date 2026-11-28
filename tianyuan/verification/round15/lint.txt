@@ -1,0 +1,25 @@
+$ node scripts/validate-shaders.mjs && eslint .
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/acoustic_wear.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/causal_thread.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/depth_strata.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/guide_editorial_hud.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/jfa_sdf.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/msdf_wear_render.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/noise3d.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/qi_glyph_overlay.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/radiance_cascades.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/rd_ascii_quantize.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/spectral_tonemap.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/vm_optics_fusion.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/volumetric_godrays.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-optics/src/shaders/xuan_paper_bake.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-physics/src/shaders/fft_stockham_2d.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-physics/src/shaders/mls_mpm.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-physics/src/shaders/schwarzschild_lensing.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-physics/src/shaders/so4_polychoron.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-physics/src/shaders/tdse_split_step.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-nca/src/shaders/nca_optics_compose.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-nca/src/shaders/nca_step.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/gpu-nca/src/shaders/nca_step_f16.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/app-instrument/src/boot/dormant_cursor.wgsl: valid, zero warnings
+naga: /home/huayu/Agent工作区/ClaudeCode/ASSCI站/packages/app-instrument/src/modes/braille_scope.wgsl: valid, zero warnings
