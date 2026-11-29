@@ -4,6 +4,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // 部署在 digital-art-works 合集子路径下，使用相对路径保证资源可解析
+  base: './',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

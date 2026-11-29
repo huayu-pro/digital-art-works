@@ -7,6 +7,7 @@ on:
       - "monet-giverny-3d/**"
       - "noon-without-weight/**"
       - "qianli-jiangshan-handscroll/**"
+      - "qiwu-between-abyss-and-bloom/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -51,12 +52,24 @@ jobs:
           npm run lint
           npm run build
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Build qiwu-between-abyss-and-bloom
+        working-directory: qiwu-between-abyss-and-bloom
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
       - name: Assemble GitHub Pages site
         run: |
-          mkdir -p _site/monet-giverny-3d _site/noon-without-weight _site/qianli-jiangshan-handscroll
+          mkdir -p _site/monet-giverny-3d _site/noon-without-weight _site/qianli-jiangshan-handscroll _site/qiwu-between-abyss-and-bloom
           cp -r monet-giverny-3d/dist/. _site/monet-giverny-3d/
           cp -r noon-without-weight/dist/. _site/noon-without-weight/
           cp -r qianli-jiangshan-handscroll/dist/. _site/qianli-jiangshan-handscroll/
+          cp -r qiwu-between-abyss-and-bloom/dist/. _site/qiwu-between-abyss-and-bloom/
           cat << 'EOF' > _site/index.html
           <!doctype html>
           <html lang="zh-Hans">
@@ -119,10 +132,10 @@ jobs:
                     <div class="desc">北宋王希孟真迹六重物理纵深剧场、BFECC 流体云岚与岸界波动活水数字手卷特展。</div>
                     <div class="tag">GitHub Pages · ./qianli-jiangshan-handscroll/</div>
                   </a>
-                  <a class="card" href="https://wrenlin.email" target="_blank" rel="noopener">
+                  <a class="card" href="./qiwu-between-abyss-and-bloom/">
                     <div class="title">栖梧 / QIWU — BETWEEN ABYSS &amp; BLOOM</div>
-                    <div class="desc">全局张力场驱动的四幕剧数字精神装置（独立域名托管）。</div>
-                    <div class="tag">Live · wrenlin.email</div>
+                    <div class="desc">全局张力场驱动的四幕剧数字精神装置，支持五语诗学与暗房显影。</div>
+                    <div class="tag">GitHub Pages · ./qiwu-between-abyss-and-bloom/</div>
                   </a>
                   <a class="card" href="https://drowned-sleep.pages.dev" target="_blank" rel="noopener">
                     <div class="title">溺眠：第零重昏迷 · DROWNED SLEEP</div>

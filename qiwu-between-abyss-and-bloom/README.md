@@ -3,7 +3,9 @@
 > 在窒息与热烈之间呼吸。融合秩序与混沌、记忆与微光的数字精神装置。  
 > *Breathing between suffocation and radiance — a digital spiritual installation exploring order, chaos, memory, and glimmer.*
 
-**Live Preview / 在线预览：** [https://wrenlin.email](https://wrenlin.email)
+**Live Preview / 在线预览：** [https://huayu-pro.github.io/digital-art-works/qiwu-between-abyss-and-bloom/](https://huayu-pro.github.io/digital-art-works/qiwu-between-abyss-and-bloom/)
+
+> 旧域名 [`wrenlin.email`](https://wrenlin.email) 通过 301 转发至上述地址。
 
 ---
 
@@ -70,4 +72,6 @@ pnpm preview
 
 ## 部署 / Deployment
 
-本项目通过 GitHub Actions（[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)）在推送到 `main` 分支后自动构建并部署至 GitHub Pages，自定义域名绑定为 [`wrenlin.email`](https://wrenlin.email)（配置于 [`public/CNAME`](public/CNAME)）。
+本项目作为 `digital-art-works` 合集的子项目部署：合集根目录的 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) 在推送到 `main` 分支后，于 `qiwu-between-abyss-and-bloom` 目录内执行 `pnpm install --frozen-lockfile && pnpm build`，并将产物发布至 GitHub Pages 子路径 `./qiwu-between-abyss-and-bloom/`。`vite.config.ts` 使用 `base: './'` 以保证资源在子路径下可正确解析。
+
+> 旧的独立仓库与 `public/CNAME`（`wrenlin.email`）已随合集合并移除，该域名现通过 301 转发到上面的 GitHub Pages 地址。
