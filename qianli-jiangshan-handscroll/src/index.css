@@ -1,0 +1,587 @@
+@import "tailwindcss";
+
+:root {
+  --font-calligraphy-title: 'Ma Shan Zheng', 'Zhi Mang Xing', 'STXingkai', 'Xingkai SC', 'Weibei SC', 'STKaiti', 'Kaiti SC', 'KaiTi', cursive;
+  --font-calligraphy-running: 'Zhi Mang Xing', 'Long Cang', 'STXingkai', 'Xingkai SC', 'STKaiti', 'Kaiti SC', 'KaiTi', cursive;
+  --font-calligraphy-cursive: 'Liu Jian Mao Cao', 'Long Cang', 'STXingkai', 'Xingkai SC', 'STKaiti', 'Kaiti SC', 'KaiTi', cursive;
+  --silk-base: #d4c4a2;
+  --ink-deep: #25221d;
+  --ink-mist: rgba(42, 37, 30, 0.62);
+  --seal-cinnabar: #9c2c23;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-calligraphy-running);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--silk-base);
+  color: var(--ink-deep);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  font-family: var(--font-calligraphy-running);
+}
+
+#stage-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--silk-base);
+}
+
+.webgl-stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+}
+
+/* Pure calligraphic floating controls: zero boxes, zero borders, zero cards, zero shadows */
+.silk-ui-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.silk-ui-layer::before,
+.silk-ui-layer::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 21;
+  transition: background 1.2s ease;
+}
+
+.silk-ui-layer::before {
+  top: 0;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(216, 202, 170, 0.76) 0%, rgba(216, 202, 170, 0.32) 48%, rgba(216, 202, 170, 0) 100%);
+}
+
+.silk-ui-layer::after {
+  bottom: 0;
+  height: 112px;
+  background: linear-gradient(0deg, rgba(216, 202, 170, 0.88) 0%, rgba(216, 202, 170, 0.46) 46%, rgba(216, 202, 170, 0) 100%);
+}
+
+body[data-night="true"] .silk-ui-layer::before {
+  background: linear-gradient(180deg, rgba(20, 26, 34, 0.64) 0%, rgba(20, 26, 34, 0) 100%);
+}
+
+body[data-night="true"] .silk-ui-layer::after {
+  background: linear-gradient(0deg, rgba(20, 26, 34, 0.72) 0%, rgba(20, 26, 34, 0) 100%);
+}
+
+.silk-ui-layer.is-still {
+  opacity: 0;
+}
+
+.silk-ui-layer.is-still * {
+  pointer-events: none !important;
+}
+
+.silk-corner {
+  position: fixed;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  z-index: 24;
+}
+
+.silk-corner-tr {
+  top: clamp(18px, 2.8vh, 32px);
+  right: clamp(20px, 3vw, 44px);
+}
+
+.silk-corner-tl {
+  top: clamp(18px, 2.8vh, 32px);
+  left: clamp(20px, 3vw, 44px);
+}
+
+.silk-corner-bl {
+  bottom: clamp(44px, 6.2vh, 66px);
+  left: clamp(20px, 3vw, 44px);
+}
+
+.silk-corner-br {
+  bottom: clamp(44px, 6.2vh, 66px);
+  right: clamp(20px, 3vw, 44px);
+}
+
+.calli-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 6px 4px;
+  min-width: 34px;
+  min-height: 40px;
+  cursor: pointer;
+  color: rgba(34, 30, 24, 0.78);
+  font-family: var(--font-calligraphy-running);
+  font-size: clamp(17px, 1.45vw, 22px);
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 0 12px rgba(224, 212, 182, 0.92), 0 0 4px rgba(224, 212, 182, 0.80);
+  transition: color 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.calli-btn:hover,
+.calli-btn:focus-visible {
+  color: rgba(24, 21, 16, 0.98);
+  transform: translateY(-1px);
+}
+
+.calli-btn:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.calli-btn.is-active {
+  color: var(--seal-cinnabar);
+}
+
+.calli-btn-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.24em;
+}
+
+.calli-sep {
+  color: rgba(37, 34, 29, 0.38);
+  font-size: 13px;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(224, 212, 182, 0.85);
+}
+
+/* Cinnabar carved stone seal button */
+.cinnabar-seal-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+.cinnabar-seal-btn:hover,
+.cinnabar-seal-btn:focus-visible {
+  transform: scale(1.06);
+  outline: none;
+}
+
+.cinnabar-seal-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  color: #f3ead7;
+  background: var(--seal-cinnabar);
+  font-family: var(--font-calligraphy-title);
+  filter: url(#song-stone-seal);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+}
+
+.cinnabar-seal-hollow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  color: var(--seal-cinnabar);
+  border: 2px solid var(--seal-cinnabar);
+  font-family: var(--font-calligraphy-title);
+  filter: url(#song-stone-seal);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+}
+
+/* Night mode readable calligraphy ink compensation */
+body[data-night="true"] .calli-btn {
+  color: rgba(235, 226, 206, 0.78);
+  text-shadow: 0 0 12px rgba(16, 22, 30, 0.92), 0 0 4px rgba(16, 22, 30, 0.80);
+}
+
+body[data-night="true"] .calli-btn:hover,
+body[data-night="true"] .calli-btn:focus-visible {
+  color: rgba(247, 240, 224, 0.98);
+}
+
+body[data-night="true"] .calli-btn.is-active {
+  color: #e0816c;
+}
+
+body[data-night="true"] .calli-sep {
+  color: rgba(235, 226, 206, 0.38);
+  text-shadow: 0 0 8px rgba(16, 22, 30, 0.85);
+}
+
+body[data-night="true"] .realm-whisper-text,
+body[data-night="true"] .micro-whisper-text {
+  color: rgba(238, 229, 209, 0.88);
+}
+
+/* Opening silk mounting overlay */
+.opening-silk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opening-silk-overlay.is-dissolving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opening-mounting-right {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 26.5vw;
+  min-width: 220px;
+  height: 100vh;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.2vw, 34px);
+  padding: clamp(24px, 5vh, 64px) clamp(18px, 2.4vw, 44px);
+  pointer-events: none;
+}
+
+.opening-title-col {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-calligraphy-title);
+  font-size: clamp(42px, 5.4vw, 76px);
+  letter-spacing: 0.26em;
+  color: rgba(34, 30, 25, 0.9);
+  line-height: 1.1;
+}
+
+.opening-meta-col {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-calligraphy-running);
+  font-size: clamp(18px, 1.7vw, 24px);
+  letter-spacing: 0.28em;
+  color: rgba(48, 42, 34, 0.72);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.opening-seals-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.opening-action-wrap {
+  position: fixed;
+  left: 36.75%;
+  bottom: clamp(48px, 10vh, 96px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.opening-hint {
+  font-family: var(--font-calligraphy-running);
+  font-size: clamp(16px, 1.3vw, 20px);
+  letter-spacing: 0.36em;
+  color: rgba(45, 39, 32, 0.62);
+}
+
+/* Micro-detail whisper (Round 7) */
+.micro-whisper {
+  position: fixed;
+  top: 50%;
+  right: clamp(28px, 6vw, 88px);
+  transform: translateY(-50%);
+  z-index: 22;
+  pointer-events: none;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 16px;
+  opacity: 0;
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1), transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.micro-whisper.is-visible {
+  opacity: 1;
+}
+
+.micro-whisper-title {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-calligraphy-title);
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: 0.28em;
+  color: rgba(34, 30, 24, 0.88);
+}
+
+.micro-whisper-poem {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-calligraphy-running);
+  font-size: clamp(16px, 1.4vw, 21px);
+  letter-spacing: 0.24em;
+  color: rgba(48, 42, 34, 0.72);
+  padding-top: 24px;
+}
+
+/* Colophon overlay at scroll tail (Round 9) */
+.colophon-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(58px, 9vh, 96px) clamp(32px, 6vw, 96px) clamp(78px, 11vh, 118px);
+  background: linear-gradient(
+    90deg,
+    rgba(216, 203, 174, 0.72) 0%,
+    rgba(216, 203, 174, 0.22) 26%,
+    rgba(216, 203, 174, 0.12) 54%,
+    rgba(216, 203, 174, 0.78) 100%
+  );
+  opacity: 0;
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-night="true"] .colophon-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 30, 38, 0.72) 0%,
+    rgba(24, 30, 38, 0.22) 26%,
+    rgba(24, 30, 38, 0.12) 54%,
+    rgba(24, 30, 38, 0.78) 100%
+  );
+}
+
+body[data-night="true"] .colophon-block,
+body[data-night="true"] .colophon-block-title {
+  color: rgba(235, 226, 206, 0.86);
+}
+
+.colophon-overlay.is-visible {
+  opacity: 1;
+}
+
+.colophon-inscriptions {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: clamp(20px, 3vw, 48px);
+  max-height: 68vh;
+  overflow: hidden;
+}
+
+.colophon-block {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-calligraphy-running);
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 2.0;
+  letter-spacing: 0.16em;
+  color: rgba(38, 33, 27, 0.78);
+}
+
+.colophon-block-title {
+  font-family: var(--font-calligraphy-title);
+  font-size: clamp(20px, 1.7vw, 25px);
+  color: rgba(32, 27, 21, 0.9);
+  margin-left: 10px;
+}
+
+.colophon-seal-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  pointer-events: auto;
+}
+
+.colophon-personal-seal {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  background: var(--seal-cinnabar);
+  color: #f3ead7;
+  font-family: var(--font-calligraphy-title);
+  font-size: 24px;
+  line-height: 1;
+  padding: 6px;
+  filter: url(#song-stone-seal);
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 2.6s ease, transform 2.6s cubic-bezier(0.22, 1, 0.36, 1), filter 3s ease;
+}
+
+.colophon-personal-seal.is-stamped {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+/* Drop remount veil (Round 3) */
+.remount-drop-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 196, 162, 0.72);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.remount-drop-veil.is-active {
+  opacity: 1;
+}
+
+.remount-drop-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-calligraphy-title);
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: 0.32em;
+  color: rgba(37, 34, 29, 0.86);
+}
+
+/* Sky drag golden filament halo (Round 6) */
+.sky-filament-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  transform: translate(-50%, 0);
+  background: radial-gradient(ellipse at top, rgba(226, 191, 122, 0.42), rgba(226, 191, 122, 0) 72%);
+  transition: opacity 0.6s ease;
+}
+
+.sky-filament-halo.is-active {
+  opacity: 1;
+}
+
+/* Realm indicator (subtle top center calligraphy, disappears in stillness) */
+.realm-caption {
+  position: fixed;
+  top: clamp(18px, 2.8vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-calligraphy-title);
+  font-size: clamp(20px, 1.8vw, 28px);
+  letter-spacing: 0.28em;
+  color: rgba(34, 29, 23, 0.82);
+  text-shadow: 0 0 12px rgba(224, 212, 182, 0.90), 0 0 4px rgba(224, 212, 182, 0.78);
+  transition: opacity 1.6s ease, color 1.2s ease;
+}
+
+body[data-night="true"] .realm-caption {
+  color: rgba(236, 228, 208, 0.86);
+  text-shadow: 0 0 12px rgba(16, 22, 30, 0.90);
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .silk-corner {
+    gap: 0.55rem;
+  }
+  .calli-btn {
+    font-size: 16px;
+    min-width: 28px;
+    min-height: 40px;
+    letter-spacing: 0.08em;
+  }
+  .silk-corner-tr {
+    top: 12px;
+    right: 12px;
+  }
+  .silk-corner-tl {
+    top: 12px;
+    left: 12px;
+  }
+  .silk-corner-bl {
+    bottom: 46px;
+    left: 12px;
+  }
+  .silk-corner-br {
+    bottom: 46px;
+    right: 12px;
+  }
+  .realm-caption {
+    top: 52px;
+    font-size: 18px;
+  }
+  .opening-mounting-right {
+    width: 100vw;
+    justify-content: center;
+    padding-bottom: 120px;
+  }
+  .opening-action-wrap {
+    left: 50%;
+  }
+  .colophon-inscriptions {
+    max-width: 68vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silk-ui-layer,
+  .opening-silk-overlay,
+  .micro-whisper,
+  .colophon-overlay {
+    transition-duration: 0.4s;
+  }
+}

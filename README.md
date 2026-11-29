@@ -11,6 +11,7 @@
 | 目录 | 作品名称 | 技术栈 | 核心特点 | 在线预览 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`monet-giverny-3d/`](./monet-giverny-3d/README.md) | **莫奈 · 吉维尼花园 3D**<br>*Monet · Le Jardin de Giverny* | TypeScript, Three.js, WebGL2, Vite | 从莫奈画作提取四年代色彩光谱，程序化油画笔触飞溅与双模式花园漫游 | [GitHub Pages](https://huayu-pro.github.io/digital-art-works/monet-giverny-3d/) |
+| [`qianli-jiangshan-handscroll/`](./qianli-jiangshan-handscroll/README.md) | **千里江山图 · 活态数字手卷**<br>*Qianli Jiangshan Handscroll* | TypeScript, Three.js, WebGL2, Comlink, Vite | 北宋王希孟真迹六重物理纵深剧场、BFECC 流体云岚、岸界波动活水与古法书法零杂字门禁 | [GitHub Pages](https://huayu-pro.github.io/digital-art-works/qianli-jiangshan-handscroll/) |
 | [`qiwu-between-abyss-and-bloom/`](./qiwu-between-abyss-and-bloom/README.md) | **栖梧 / QIWU**<br>*Between Abyss & Bloom* | React 19, TypeScript, GLSL, Matter.js, GSAP, Lenis, Vite | 全局张力场 `tension` 驱动的四幕剧数字精神装置，支持五语诗学与暗房显影 | [wrenlin.email](https://wrenlin.email) |
 | [`drowned-sleep/`](./drowned-sleep/README.md) | **溺眠：第零重昏迷**<br>*DROWNED SLEEP* | 原生 JS, WebGL2, Canvas 2D, Web Audio API | 零依赖零构建单页装置，3D SDF 光线步进、64 字原创「溺瞳流体」字库与暗房标本导出 | [drowned-sleep.pages.dev](https://drowned-sleep.pages.dev) |
 | [`noon-without-weight/`](./noon-without-weight/README.md) | **白炽正午**<br>*NOON WITHOUT WEIGHT* | TypeScript, WebGL2 (`RGBA16F`), AudioWorklet, Vite | 五重连续物理光学宇宙、6 级 Radiance Cascades GI、《流曦体》晶体字库与声学雕塑 | [GitHub Pages](https://huayu-pro.github.io/digital-art-works/noon-without-weight/) |
@@ -29,7 +30,14 @@ npm install
 npm run dev
 ```
 
-### 2. `tianyuan`（天元）
+### 2. `qianli-jiangshan-handscroll`
+```bash
+cd qianli-jiangshan-handscroll
+npm install
+npm run dev
+```
+
+### 3. `tianyuan`（天元）
 
 ```bash
 cd tianyuan
@@ -38,21 +46,21 @@ pnpm run build:wasm
 pnpm run dev
 ```
 
-### 3. `qiwu-between-abyss-and-bloom`
+### 4. `qiwu-between-abyss-and-bloom`
 ```bash
 cd qiwu-between-abyss-and-bloom
 pnpm install
 pnpm dev
 ```
 
-### 3. `drowned-sleep`（零构建）
+### 5. `drowned-sleep`（零构建）
 ```bash
 cd drowned-sleep
 python3 -m http.server 8080
 # 或直接用浏览器打开 drowned-sleep/index.html
 ```
 
-### 4. `noon-without-weight`
+### 6. `noon-without-weight`
 ```bash
 cd noon-without-weight
 npm install

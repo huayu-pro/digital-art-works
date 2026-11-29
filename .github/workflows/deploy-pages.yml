@@ -6,6 +6,7 @@ on:
     paths:
       - "monet-giverny-3d/**"
       - "noon-without-weight/**"
+      - "qianli-jiangshan-handscroll/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -43,11 +44,19 @@ jobs:
           npm run typecheck
           npm run build
 
+      - name: Build qianli-jiangshan-handscroll
+        working-directory: qianli-jiangshan-handscroll
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
       - name: Assemble GitHub Pages site
         run: |
-          mkdir -p _site/monet-giverny-3d _site/noon-without-weight
+          mkdir -p _site/monet-giverny-3d _site/noon-without-weight _site/qianli-jiangshan-handscroll
           cp -r monet-giverny-3d/dist/. _site/monet-giverny-3d/
           cp -r noon-without-weight/dist/. _site/noon-without-weight/
+          cp -r qianli-jiangshan-handscroll/dist/. _site/qianli-jiangshan-handscroll/
           cat << 'EOF' > _site/index.html
           <!doctype html>
           <html lang="zh-Hans">
@@ -104,6 +113,11 @@ jobs:
                     <div class="title">白炽正午 · NOON WITHOUT WEIGHT</div>
                     <div class="desc">五重连续物理光学宇宙、6 级 Radiance Cascades GI 与 AudioWorklet 声学雕塑。</div>
                     <div class="tag">GitHub Pages · ./noon-without-weight/</div>
+                  </a>
+                  <a class="card" href="./qianli-jiangshan-handscroll/">
+                    <div class="title">千里江山图 · 活态数字手卷</div>
+                    <div class="desc">北宋王希孟真迹六重物理纵深剧场、BFECC 流体云岚与岸界波动活水数字手卷特展。</div>
+                    <div class="tag">GitHub Pages · ./qianli-jiangshan-handscroll/</div>
                   </a>
                   <a class="card" href="https://wrenlin.email" target="_blank" rel="noopener">
                     <div class="title">栖梧 / QIWU — BETWEEN ABYSS &amp; BLOOM</div>

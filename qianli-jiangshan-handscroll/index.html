@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>千里江山图 · 活态数字手卷</title>
+    <meta name="description" content="北宋王希孟青绿山水真迹六重物理纵深、二阶流体云岚、岸界反射活水与非遗真声稀韵数字手卷特展。" />
+    <meta property="og:title" content="千里江山图 · 活态数字手卷" />
+    <meta property="og:description" content="北宋王希孟青绿山水真迹六重物理纵深、二阶流体云岚、岸界反射活水与非遗真声稀韵数字手卷特展。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Liu+Jian+Mao+Cao&family=Long+Cang&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-state="intro">
+    <svg width="0" height="0" style="position:absolute;overflow:hidden;pointer-events:none" aria-hidden="true">
+      <defs>
+        <filter id="song-stone-seal" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="1113" result="edgeNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="carved" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.48" numOctaves="2" seed="97" result="inkGrain" />
+          <feColorMatrix
+            in="inkGrain"
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.28 0.72"
+            result="grainAlpha"
+          />
+          <feComposite in="carved" in2="grainAlpha" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+    <div id="stage-root" data-testid="scroll-stage"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
