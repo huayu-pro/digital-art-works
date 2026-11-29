@@ -5,7 +5,7 @@
 
 **Live Preview / 在线预览：** [https://huayu-pro.github.io/digital-art-works/qiwu-between-abyss-and-bloom/](https://huayu-pro.github.io/digital-art-works/qiwu-between-abyss-and-bloom/)
 
-> 旧域名 [`wrenlin.email`](https://wrenlin.email) 通过 301 转发至上述地址。
+> 旧域名 [`wrenlin.email`](https://wrenlin.email) 由独立的 HTTPS 重定向站（[`wrenlin-redirect`](https://github.com/huayu-pro/wrenlin-redirect)）跳转至上述地址。
 
 ---
 
@@ -74,4 +74,4 @@ pnpm preview
 
 本项目作为 `digital-art-works` 合集的子项目部署：合集根目录的 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) 在推送到 `main` 分支后，于 `qiwu-between-abyss-and-bloom` 目录内执行 `pnpm install --frozen-lockfile && pnpm build`，并将产物发布至 GitHub Pages 子路径 `./qiwu-between-abyss-and-bloom/`。`vite.config.ts` 使用 `base: './'` 以保证资源在子路径下可正确解析。
 
-> 旧的独立仓库与 `public/CNAME`（`wrenlin.email`）已随合集合并移除，该域名现通过 301 转发到上面的 GitHub Pages 地址。
+> 旧的独立仓库与 `public/CNAME`（`wrenlin.email`）已随合集合并移除。由于 Name.com 自带的 URL 转发仅支持 HTTP，该域名现改为指向 GitHub Pages IP，由一个极小的 HTTPS 重定向站 [`wrenlin-redirect`](https://github.com/huayu-pro/wrenlin-redirect) 跳转到上面的地址。
