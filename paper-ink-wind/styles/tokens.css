@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400&display=swap');
+
+:root,
+html[data-time="afternoon"] {
+  --paper-bg: #EFE6D5;
+  --paper-lit: #FAF4E6;
+  --paper-mount: #E3D8C2;
+  --ink-strong: #171614;
+  --ink-muted: rgba(23, 22, 20, 0.56);
+  --ink-faint: rgba(23, 22, 20, 0.22);
+  --ink-hairline: rgba(23, 22, 20, 0.14);
+  --ink-rgb: 26, 25, 22;
+  --accent: #B83526;
+  --accent-soft: rgba(184, 53, 38, 0.14);
+  --sheen-hi: rgba(255, 252, 244, 0.48);
+  --sheen-lo: rgba(172, 156, 130, 0.14);
+  --canvas-blend: multiply;
+  --grain-blend: multiply;
+  --grain-opacity: 0.04;
+  --sun-angle: 42deg;
+}
+
+html[data-time="dawn"] {
+  --paper-bg: #ECF0EE;
+  --paper-lit: #FAFDFC;
+  --paper-mount: #DDE5E3;
+  --ink-strong: #151C1F;
+  --ink-muted: rgba(21, 28, 31, 0.56);
+  --ink-faint: rgba(21, 28, 31, 0.22);
+  --ink-hairline: rgba(21, 28, 31, 0.14);
+  --ink-rgb: 22, 30, 34;
+  --accent: #27568C;
+  --accent-soft: rgba(39, 86, 140, 0.14);
+  --sheen-hi: rgba(248, 253, 255, 0.5);
+  --sheen-lo: rgba(126, 150, 158, 0.12);
+  --canvas-blend: multiply;
+  --grain-blend: multiply;
+  --grain-opacity: 0.036;
+  --sun-angle: 18deg;
+}
+
+html[data-time="dusk"] {
+  --paper-bg: #EEE4D6;
+  --paper-lit: #FDF0DC;
+  --paper-mount: #E2D3BE;
+  --ink-strong: #201814;
+  --ink-muted: rgba(32, 24, 20, 0.6);
+  --ink-faint: rgba(32, 24, 20, 0.24);
+  --ink-hairline: rgba(32, 24, 20, 0.15);
+  --ink-rgb: 38, 28, 23;
+  --accent: #B33B27;
+  --accent-soft: rgba(179, 59, 39, 0.16);
+  --sheen-hi: rgba(255, 239, 214, 0.52);
+  --sheen-lo: rgba(154, 112, 84, 0.15);
+  --canvas-blend: multiply;
+  --grain-blend: multiply;
+  --grain-opacity: 0.042;
+  --sun-angle: 138deg;
+}
+
+html[data-time="moonlight"] {
+  --paper-bg: #151B22;
+  --paper-lit: #242F3C;
+  --paper-mount: #10151B;
+  --ink-strong: #E2DFD5;
+  --ink-muted: rgba(226, 223, 213, 0.62);
+  --ink-faint: rgba(226, 223, 213, 0.26);
+  --ink-hairline: rgba(226, 223, 213, 0.16);
+  --ink-rgb: 220, 216, 204;
+  --accent: #CC6B52;
+  --accent-soft: rgba(204, 107, 82, 0.22);
+  --sheen-hi: rgba(196, 216, 236, 0.12);
+  --sheen-lo: rgba(8, 12, 17, 0.28);
+  --canvas-blend: screen;
+  --grain-blend: screen;
+  --grain-opacity: 0.032;
+  --sun-angle: 210deg;
+}
+
+:root {
+  --font-brush: 'Ma Shan Zheng', 'KaiTi', 'STKaiti', serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'Cormorant Garamond', Georgia, serif;
+  --font-latin: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Dynamic physical & optical state variables */
+  --backlight: 0;
+  --light-x: 50%;
+  --light-y: 50%;
+  --breath-track: 0em;
+  --verso-dx: 0px;
+  --verso-dy: 0px;
+  --shadow-dx: 6px;
+  --shadow-dy: 9px;
+  --sheen-boost: 0;
+  --scroll-x: 0px;
+  --cam-x: 0px;
+  --cam-y: 0px;
+  --cam-z: 0px;
+  --cam-rx: 0deg;
+  --cam-ry: 0deg;
+  --cam-dolly: 0px;
+  --cam-scale: 1;
+  --shoji-rx: 0deg;
+  --shoji-ry: 0deg;
+
+  /* Strict Z-axis optical depth contract */
+  --z-far: 1;
+  --z-verso: 2;
+  --z-main-canvas: 3;
+  --z-paper-grain: 4;
+  --z-editorial: 5;
+  --z-fg-canvas: 6;
+  --z-hud: 10;
+
+  /* Easing & spacing */
+  --ease-paper: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-gutter: clamp(24px, 4.5vw, 64px);
+}

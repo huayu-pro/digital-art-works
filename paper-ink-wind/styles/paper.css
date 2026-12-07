@@ -1,0 +1,237 @@
+/* Physical 0.4mm Xuan Paper Surface, Fiber Grain, Light Sheen, Backlight & Verso Bleed */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper-bg);
+  color: var(--ink-strong);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: color-mix(
+    in srgb,
+    var(--paper-bg),
+    var(--paper-lit) calc(var(--backlight) * 100%)
+  );
+  color: var(--ink-strong);
+  font-family: var(--font-serif);
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+html[data-time="moonlight"] body {
+  letter-spacing: 0.01em;
+}
+
+/* Delicate Silk Brocade Scroll Mount Hairline Trim (长卷上下素绫微边) */
+.scroll-silk-trim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-paper-grain);
+  border-top: 3px solid color-mix(in srgb, var(--paper-mount) 88%, transparent);
+  border-bottom: 3px solid color-mix(in srgb, var(--paper-mount) 88%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ink-hairline) 55%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--ink-hairline) 55%, transparent);
+}
+
+/* Three-tier Z-axis atmospheric canvases */
+.paper-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: block;
+}
+
+#canvas-far {
+  z-index: var(--z-far);
+}
+
+#canvas-main {
+  z-index: var(--z-main-canvas);
+}
+
+#canvas-fg {
+  z-index: var(--z-fg-canvas);
+}
+
+/* Procedural Xuan Paper Fiber Grain (Tiled SVG feTurbulence — whisper-fine ivory fiber, GPU-promoted) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: var(--z-paper-grain);
+  opacity: calc(var(--grain-opacity) * 0.56);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  contain: strict;
+  transform: translateZ(0);
+}
+
+/* Soft oblique daylight sheen across the sheet */
+.paper-sheen {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-paper-grain);
+  background: linear-gradient(
+    var(--sun-angle),
+    var(--sheen-hi) 0%,
+    transparent 38%,
+    transparent 68%,
+    var(--sheen-lo) 100%
+  );
+  opacity: calc(0.08 + var(--sheen-boost) * 0.05);
+  transition: opacity 420ms ease;
+}
+
+/* Whisper-subtle outer silk-scroll edge aura (clean, gallery-bright center — zero murky vertical crease bands) */
+.paper-folds {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-paper-grain);
+  background:
+    radial-gradient(ellipse 96% 90% at 50% 48%, transparent 68%, rgba(var(--ink-rgb), 0.032) 100%);
+  opacity: 0.85;
+}
+
+/* Backlight translucent spotlight when holding paper toward light (L key / button) */
+.backlight-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-far);
+  opacity: var(--backlight);
+  background: radial-gradient(
+    circle 55vmax at var(--light-x) var(--light-y),
+    color-mix(in srgb, var(--paper-lit) 96%, #ffffff 4%) 0%,
+    color-mix(in srgb, var(--paper-lit) 58%, transparent) 42%,
+    transparent 76%
+  );
+  will-change: opacity;
+}
+
+/* Z = -1: Verso Layer — horizontally mirrored back-of-sheet ink bleed */
+#verso-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-verso);
+  overflow: hidden;
+  user-select: none;
+  transform: scaleX(-1) translate3d(var(--verso-dx), var(--verso-dy), 0);
+  filter: blur(0.68px);
+  opacity: calc(var(--backlight) * 0.285);
+  -webkit-mask-image: radial-gradient(
+    circle 34vmax at calc(100% - var(--light-x)) var(--light-y),
+    rgba(0, 0, 0, 1) 10%,
+    rgba(0, 0, 0, calc(1 - var(--backlight) * 0.82)) 65%,
+    rgba(0, 0, 0, calc(1 - var(--backlight) * 0.96)) 100%
+  );
+  mask-image: radial-gradient(
+    circle 34vmax at calc(100% - var(--light-x)) var(--light-y),
+    rgba(0, 0, 0, 1) 10%,
+    rgba(0, 0, 0, calc(1 - var(--backlight) * 0.82)) 65%,
+    rgba(0, 0, 0, calc(1 - var(--backlight) * 0.96)) 100%
+  );
+  will-change: transform, opacity;
+}
+
+.verso-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: clamp(56px, 8vh, 96px) clamp(40px, 8vw, 120px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 24px;
+  color: rgba(var(--ink-rgb), 0.92);
+}
+
+.verso-note {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1.1vw, 1.05rem);
+  line-height: 1.95;
+  letter-spacing: 0.06em;
+}
+
+.verso-note--colophon {
+  grid-column: 2 / span 4;
+  grid-row: 1 / span 2;
+  align-self: end;
+}
+
+.verso-note--spec {
+  grid-column: 8 / span 4;
+  grid-row: 2 / span 2;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 2.1;
+  letter-spacing: 0.1em;
+}
+
+.verso-note--poem {
+  grid-column: 3 / span 5;
+  grid-row: 4 / span 2;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-style: italic;
+}
+
+.verso-note--seal {
+  grid-column: 9 / span 3;
+  grid-row: 5 / span 2;
+  align-self: end;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.85;
+  text-align: right;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.35);
+  padding-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .verso-sheet {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    align-content: space-between;
+  }
+
+  .verso-note--colophon,
+  .verso-note--spec,
+  .verso-note--poem,
+  .verso-note--seal {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}

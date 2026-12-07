@@ -4,6 +4,7 @@ on:
   push:
     branches: ["main"]
     paths:
+      - "paper-ink-wind/**"
       - "monet-giverny-3d/**"
       - "noon-without-weight/**"
       - "qianli-jiangshan-handscroll/**"
@@ -38,6 +39,13 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build paper-ink-wind
+        working-directory: paper-ink-wind
+        run: |
+          npm ci
+          npm test
+          npm run build
+
       - name: Build noon-without-weight
         working-directory: noon-without-weight
         run: |
@@ -65,10 +73,11 @@ jobs:
 
       - name: Assemble GitHub Pages site
         run: |
-          mkdir -p _site/monet-giverny-3d _site/noon-without-weight _site/qianli-jiangshan-handscroll _site/qiwu-between-abyss-and-bloom
+          mkdir -p _site/monet-giverny-3d _site/noon-without-weight _site/qianli-jiangshan-handscroll _site/qiwu-between-abyss-and-bloom _site/paper-ink-wind
           cp -r monet-giverny-3d/dist/. _site/monet-giverny-3d/
           cp -r noon-without-weight/dist/. _site/noon-without-weight/
           cp -r qianli-jiangshan-handscroll/dist/. _site/qianli-jiangshan-handscroll/
+          cp -r paper-ink-wind/dist/. _site/paper-ink-wind/
           cp -r qiwu-between-abyss-and-bloom/dist/. _site/qiwu-between-abyss-and-bloom/
           cat << 'EOF' > _site/index.html
           <!doctype html>
@@ -117,6 +126,11 @@ jobs:
                 <h1>Digital Art Works</h1>
                 <p class="sub">数字艺术、WebGL2 物理光学与交互精神装置合集</p>
                 <div class="grid">
+                  <a class="card" href="./paper-ink-wind/">
+                    <div class="title">宣纸上的风场 · PAPER, INK &amp; WIND</div>
+                    <div class="desc">19 米六段《千里江山图》纯 ASCII 活态长卷：四层三维风场、四时天光、篆刻钤印与 800 ms 慢门导出。</div>
+                    <div class="tag">GitHub Pages · ./paper-ink-wind/</div>
+                  </a>
                   <a class="card" href="./monet-giverny-3d/">
                     <div class="title">Monet · Le Jardin de Giverny (3D)</div>
                     <div class="desc">基于 Three.js 与 WebGL2 的莫奈吉维尼花园 3D 油画世界，四年代光照与程序化笔触漫游。</div>

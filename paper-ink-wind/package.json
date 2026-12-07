@@ -1,0 +1,17 @@
+{
+  "name": "paper-ink-wind",
+  "private": true,
+  "version": "1.0.0",
+  "description": "宣纸上的风场 · Paper, Ink & Wind — a living kinetic concrete poem on a 0.4mm sheet of xuan paper",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/physics.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.3.0"
+  }
+}

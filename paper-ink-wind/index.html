@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN" data-time="afternoon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>宣纸上的风场 · Paper, Ink &amp; Wind</title>
+    <meta
+      name="description"
+      content="一幅悬浮于立体空间中的宣纸风场——流动 ASCII 汉字、三维游历四境、可驭流光溢彩、挥毫成风。"
+    />
+    <meta property="og:title" content="宣纸上的风场 · Paper, Ink &amp; Wind" />
+    <meta
+      property="og:description"
+      content="一幅悬浮于立体空间中的宣纸风场——流动 ASCII 汉字、三维游历四境、可驭流光溢彩、挥毫成风。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/paper.css" />
+    <link rel="stylesheet" href="./styles/editorial.css" />
+  </head>
+  <body>
+    <!-- Optical Backlight Illumination Veil -->
+    <div class="backlight-veil" aria-hidden="true"></div>
+
+    <!-- Z = -2: Plane 0 — Celestial Orb & 4-Layer 3D-Parallax Sumi-e Mountains -->
+    <canvas id="canvas-far" class="paper-canvas" aria-hidden="true"></canvas>
+
+    <!-- Z = -1: Verso Bleed-Through Layer -->
+    <div id="verso-layer" aria-hidden="true">
+      <div class="verso-sheet">
+        <p class="verso-note verso-note--colophon">
+          净皮单宣 · 竹帘二十八纹<br />
+          墨透纸背三分
+        </p>
+        <p class="verso-note verso-note--spec">
+          0.40 MM · 0.18 HZ<br />
+          HOLD [L]
+        </p>
+        <p class="verso-note verso-note--poem">风过无痕，湿墨记折。</p>
+        <p class="verso-note verso-note--seal">反面 · 勿裱</p>
+      </div>
+    </div>
+
+    <!-- Z = 0: Plane 2 — True-3D Architectural Space, Living Flowing ASCII Monuments, Controllable Prism Streams & Wind -->
+    <canvas id="canvas-main" class="paper-canvas" aria-hidden="true"></canvas>
+
+    <!-- Physical Paper Fiber Grain, Daylight Sheen, Accordion Folds & Silk Mount Trim -->
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="paper-sheen" aria-hidden="true"></div>
+    <div class="paper-folds" aria-hidden="true"></div>
+    <div class="scroll-silk-trim" aria-hidden="true"></div>
+
+    <!-- Z = +1: Plane 4 — Large Depth-of-Field Foreground Calligraphic Strokes & Near-Camera 3D ASCII -->
+    <canvas id="canvas-fg" class="paper-canvas" aria-hidden="true"></canvas>
+
+    <!-- Unified Single-Row Top Header: Wind + Time Bar + Glyph Size + Seal & Export Atelier + Scene Actions -->
+    <header class="hud-top">
+      <div class="hud-wind" id="hud-wind" aria-live="off">
+        <span class="hud-wind-label">风</span>
+        <span class="hud-wind-readout" id="hud-wind-readout">0.68 m/s</span>
+      </div>
+
+      <span class="hud-rule" aria-hidden="true"></span>
+
+      <div class="hud-center-group">
+        <nav class="circadian-dial" id="circadian-dial" aria-label="四时天光日晷">
+          <div class="dial-stops" role="group" aria-label="时段选择">
+            <button type="button" class="dial-btn" data-time-stop="dawn" aria-pressed="false">晨</button>
+            <button type="button" class="dial-btn" data-time-stop="afternoon" aria-pressed="true">午</button>
+            <button type="button" class="dial-btn" data-time-stop="dusk" aria-pressed="false">暮</button>
+            <button type="button" class="dial-btn" data-time-stop="moonlight" aria-pressed="false">月</button>
+          </div>
+          <label class="dial-slider-wrap" aria-label="天光角度滑块">
+            <span aria-hidden="true">○</span>
+            <input
+              type="range"
+              id="circadian-slider"
+              class="dial-slider"
+              min="0"
+              max="3"
+              step="0.01"
+              value="1"
+              aria-label="四时天光连续调节"
+            />
+            <span aria-hidden="true">●</span>
+          </label>
+        </nav>
+
+        <span class="hud-sep" aria-hidden="true">·</span>
+
+        <label class="glyph-size-control" for="glyph-size-slider" title="实时调节全画卷字符大小 1～30px（快捷键 [ / ]）">
+          <span class="glyph-size-label">字号</span>
+          <input
+            type="range"
+            id="glyph-size-slider"
+            class="dial-slider glyph-size-slider"
+            min="1"
+            max="30"
+            step="1"
+            value="6"
+            aria-label="实时调节字符大小（1至30像素）"
+          />
+          <span class="glyph-size-readout" id="glyph-size-readout">6px</span>
+        </label>
+      </div>
+
+      <span class="hud-rule" aria-hidden="true"></span>
+
+      <!-- Unified Seal Carver, Stamping, Slow-Shutter Capture, Export & Ink Clear (Same Row as Time Bar) -->
+      <div class="hud-seal-bar seal-atelier" role="group" aria-label="篆刻钤印与画卷导出">
+        <span id="seal-preview-chop" class="seal-preview-chop is-zhu shape-square" aria-hidden="true">风墨</span>
+
+        <label class="seal-input-wrap">
+          <span class="seal-ctrl-label">印文</span>
+          <input
+            type="text"
+            id="seal-text-input"
+            class="seal-text-input"
+            maxlength="4"
+            value="风墨"
+            placeholder="一至四字"
+            aria-label="自定义印章文字"
+          />
+        </label>
+
+        <span class="hud-sep" aria-hidden="true">·</span>
+
+        <div class="seal-opt-group" role="group" aria-label="朱白文选择">
+          <button type="button" class="seal-opt-btn seal-style-btn is-active" data-seal-style="zhu" aria-pressed="true">朱文</button>
+          <button type="button" class="seal-opt-btn seal-style-btn" data-seal-style="bai" aria-pressed="false">白文</button>
+        </div>
+
+        <span class="hud-sep" aria-hidden="true">·</span>
+
+        <div class="seal-opt-group" role="group" aria-label="印形选择">
+          <button type="button" class="seal-opt-btn seal-shape-btn is-active" data-seal-shape="square" aria-pressed="true">方印</button>
+          <button type="button" class="seal-opt-btn seal-shape-btn" data-seal-shape="oval" aria-pressed="false">椭圆</button>
+          <button type="button" class="seal-opt-btn seal-shape-btn" data-seal-shape="gourd" aria-pressed="false">葫芦</button>
+        </div>
+
+        <span class="hud-sep" aria-hidden="true">·</span>
+
+        <button type="button" id="btn-stamp-mode" class="stamp-mode-btn" aria-pressed="false" title="开启后点击宣纸任意空白处落印">
+          落印卷上
+        </button>
+        <button type="button" id="btn-undo-seal" class="clear-ink-btn" title="撤销最近一枚印记">
+          撤印
+        </button>
+        <button type="button" id="btn-capture" class="capture-seal" title="慢门定格并打开多格式导出">
+          <span class="seal-chop" id="capture-seal-chop" aria-hidden="true">风<br />墨</span>
+          <span class="seal-text">慢门定格</span>
+        </button>
+        <button type="button" id="btn-export-png" class="clear-ink-btn" title="保存当前整幅山水画卷为高清 PNG">
+          导出画卷
+        </button>
+        <button type="button" id="btn-clear-ink" class="clear-ink-btn" title="清除所有互动笔墨与流彩">
+          拂净残墨
+        </button>
+      </div>
+
+      <span class="hud-rule" aria-hidden="true"></span>
+
+      <div class="hud-actions">
+        <button
+          type="button"
+          id="btn-ink-dragon"
+          class="hud-btn"
+          aria-pressed="true"
+          title="按 D 键召唤或隐去三维墨鹤群与飞白墨韵"
+        >
+          墨鹤
+        </button>
+        <button
+          type="button"
+          id="btn-dragon-roar"
+          class="hud-btn"
+          title="激发三维惊鸿诗环冲击波"
+        >
+          惊鸿
+        </button>
+        <button
+          type="button"
+          id="btn-auto-cruise"
+          class="hud-btn"
+          aria-pressed="false"
+          title="开启或暂停四境连卷自动三维漫游"
+        >
+          漫游
+        </button>
+        <button
+          type="button"
+          id="btn-prism-mode"
+          class="hud-btn hud-btn--prism"
+          aria-pressed="false"
+          title="按 P 键切换笔触：墨风 / 驭光流彩"
+        >
+          驭光
+        </button>
+        <button
+          type="button"
+          id="btn-gold-vein"
+          class="hud-btn hud-btn--gold"
+          aria-pressed="false"
+          title="按 G 键开启宋代泥金等高脉（二阶域扭曲等高线）"
+        >
+          勾金
+        </button>
+        <button
+          type="button"
+          id="btn-relief-light"
+          class="hud-btn hud-btn--gold"
+          aria-pressed="true"
+          title="按 R 键切换侧光浮雕与指针烛照（高度场法线折光）"
+        >
+          照壁
+        </button>
+        <button
+          type="button"
+          id="btn-spatial-3d"
+          class="hud-btn"
+          aria-pressed="false"
+          title="按 3 键切换三维俯瞰视角，右键拖拽可自由旋转空间"
+        >
+          俯瞰
+        </button>
+        <button
+          type="button"
+          id="btn-backlight"
+          class="hud-btn"
+          aria-pressed="false"
+          title="按住 L 键或点击提灯透纸"
+        >
+          透纸
+        </button>
+        <button
+          type="button"
+          id="btn-audio"
+          class="hud-btn"
+          aria-pressed="false"
+          title="开启或关闭物理风声场"
+        >
+          听风
+        </button>
+      </div>
+    </header>
+
+    <!-- True-3D Spatial Stage (100% Pure Unobstructed 19m《千里江山图》— ZERO Calligraphy Text, ZERO Seals!) -->
+    <div class="scroll-viewport" id="scroll-viewport">
+      <main class="scroll-track" id="scroll-track"></main>
+    </div>
+
+    <!-- Unified Slim Bottom Scroll Dock: 6 Chapters of 19m《千里江山图》+ Meter Rail + Wind/Prism/Cast Controls -->
+    <nav class="scroll-dock" id="scroll-dock" aria-label="十九米千里江山展读与风墨控制">
+      <div class="scroll-chapters" role="group" aria-label="千里江山六段长卷">
+        <button type="button" class="chapter-btn is-active" data-goto-realm="0">I 卷首</button>
+        <span class="chapter-dir" aria-hidden="true">─</span>
+        <button type="button" class="chapter-btn" data-goto-realm="1">II 虹桥</button>
+        <span class="chapter-dir" aria-hidden="true">─</span>
+        <button type="button" class="chapter-btn" data-goto-realm="2">III 飞瀑</button>
+        <span class="chapter-dir" aria-hidden="true">─</span>
+        <button type="button" class="chapter-btn" data-goto-realm="3">IV 主峰</button>
+        <span class="chapter-dir" aria-hidden="true">─</span>
+        <button type="button" class="chapter-btn" data-goto-realm="4">V 烟波</button>
+        <span class="chapter-dir" aria-hidden="true">─</span>
+        <button type="button" class="chapter-btn" data-goto-realm="5">VI 远岫</button>
+      </div>
+
+      <div
+        class="scroll-rail"
+        id="margin-ruler"
+        role="slider"
+        tabindex="0"
+        aria-label="十九米千里江山图展读进度轴"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div class="rail-line" aria-hidden="true">
+          <span class="ruler-thumb" id="ruler-thumb">◈</span>
+        </div>
+      </div>
+
+      <span class="ruler-act scroll-meter" id="ruler-act" aria-live="off">0.0 / 19.0m</span>
+
+      <span class="hud-rule" aria-hidden="true"></span>
+
+      <div class="dock-wind-group" role="group" aria-label="风象切换">
+        <button type="button" class="wind-word is-active" data-wind="ambient" aria-pressed="true">常风</button>
+        <button type="button" class="wind-word" data-wind="gust" aria-pressed="false">疾风</button>
+        <button type="button" class="wind-word" data-wind="rain" aria-pressed="false">骤雨</button>
+        <button type="button" class="wind-word" data-wind="vortex" aria-pressed="false">回旋</button>
+        <button type="button" class="wind-word" data-wind="still" aria-pressed="false">屏息</button>
+        <button type="button" class="wind-word" data-wind="void" aria-pressed="false">留白</button>
+      </div>
+
+      <span class="hud-rule" aria-hidden="true"></span>
+
+      <div class="prism-dock" role="group" aria-label="流光色相与滴彩控制">
+        <span class="prism-dock-label">墨彩</span>
+        <button type="button" class="prism-swatch is-active" data-prism-palette="opal" aria-pressed="true" title="螺钿霓彩">霓</button>
+        <button type="button" class="prism-swatch" data-prism-palette="jade" aria-pressed="false" title="石青浮光">碧</button>
+        <button type="button" class="prism-swatch" data-prism-palette="amber" aria-pressed="false" title="朝霞流金">霞</button>
+        <button type="button" id="btn-prism-surge" class="prism-surge-btn" title="滴落一道字符墨彩扩散波">滴彩</button>
+      </div>
+
+      <span class="hud-rule" aria-hidden="true"></span>
+
+      <form class="cast-form dock-cast-form" id="cast-form" autocomplete="off">
+        <span class="cast-label">投字</span>
+        <input
+          type="text"
+          id="cast-input"
+          class="cast-input"
+          maxlength="4"
+          placeholder="题一至四字"
+          aria-label="输入一至四个汉字投入风场"
+        />
+        <button type="submit" class="cast-submit" aria-label="投入风中">↵</button>
+      </form>
+    </nav>
+
+    <!-- Slow-Shutter Export Bar (Hidden until Capture Triggered) -->
+    <div id="capture-bar" class="capture-bar" role="region" aria-label="定格导出" aria-hidden="true">
+      <button type="button" id="btn-resume" class="capture-bar-btn">继续流淌</button>
+      <span class="capture-bar-sep" aria-hidden="true">·</span>
+      <button type="button" id="btn-export-png-bar" class="capture-bar-btn">保存画卷</button>
+      <span class="capture-bar-sep" aria-hidden="true">·</span>
+      <button type="button" id="btn-export-txt" class="capture-bar-btn">复制诗帖</button>
+      <span class="capture-bar-sep" aria-hidden="true">·</span>
+      <button type="button" id="btn-export-svg" class="capture-bar-btn">导出矢量</button>
+      <span class="capture-bar-status" id="capture-status" aria-live="polite"></span>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
